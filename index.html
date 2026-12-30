@@ -5,7 +5,7 @@
 #visual{width:100%;object-fit:cover;border-radius:19px;flex:1 1 auto;height:0;max-height:min(32svh,305px);min-height:0;display:block}#prompt{text-align:center;font-size:clamp(17px,5vw,22px);font-weight:750;line-height:1.34;overflow-wrap:anywhere;text-wrap:balance}#context{color:#88492e;font-weight:800;text-align:center;font-size:clamp(19px,5.4vw,24px);line-height:1.32;padding:3px 0}#slots+#context{margin-top:clamp(2px,1svh,10px)}.compact #context{padding:0;font-size:18px}#context:empty{display:none}
 #play{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}.rack{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;align-items:center;align-content:flex-start}.tile{font-size:clamp(16px,4.6vw,21px);font-weight:780;border-radius:13px;height:clamp(42px,6.3svh,54px);min-width:58px;padding:3px 8px;white-space:nowrap;gap:3px;flex:1 0 auto;max-width:100%;display:flex;align-items:center;justify-content:center}.tile.wide{font-size:clamp(14px,4.15vw,18px)}.slot{background:#fffdfa;border:1px solid #e4cdbd}.empty{background:#fffaf5;border:1.6px dashed #c79878;color:#a48a7a;font-size:15px}.fixed{background:#fff0dc}.end{display:inline-grid;place-items:center;min-width:27px;height:30px;color:#1f5bc1;background:#eff5ff;border-radius:8px;padding:0 3px}.ask{color:#b74429;background:white;border:1.6px solid #9562d2}.bank .tile{box-shadow:inset 0 -2px #0000000a}.bank{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c49172 #fff4e2}.space{height:clamp(16px,4svh,38px)}#tries{display:flex;justify-content:center;gap:10px;margin:5px auto}#tries i{border:2px solid #8e8a85;height:17px;width:17px;border-radius:50%}#tries .spent{background:#ff8200;border-color:#ff8200}
 #actions{display:grid;gap:6px;margin-top:auto}#actions button,.pair button,.big{height:var(--act);color:white;font-size:clamp(13px,3.95vw,17px);flex:1;border-radius:15px}.pair{gap:8px;align-items:stretch}.purple{background:#8042bd}.green{background:#008258}.red{background:#da1534}.blue{background:#096add}.peach{background:#ffe8d5;color:var(--a)!important}.sound{background:#efe4ff;color:#8042bd!important;flex:0 0 16%!important}.result{height:var(--act);border-radius:15px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:800;line-height:1.12;text-align:center}.yes{background:#d7f8e7;color:#086d31}.no{background:#ffe1e3;color:#b81832}.sign{font:800 25px system-ui}.note{font-size:13px;background:#fff0df;color:#8e441e}.answer,.heard{display:flex;justify-content:center;text-align:center;align-items:center;min-height:var(--act);border-radius:13px;line-height:1.3;padding:10px 8px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.answer{background:#cef4e5;font-size:clamp(18px,5.4vw,25px)}.heard{background:#fff4e8;border:1px solid #f1d6bc;position:relative;max-height:17svh;padding:6px 38px 6px 8px;font-size:clamp(16px,4.7vw,20px)}#rec{overflow:auto;max-height:14svh;flex:1}#rec span{color:#e11a23}#key{position:absolute;right:3px;color:var(--a);width:34px;height:34px;border-radius:9px;border:1px solid #e6cfba}.wave{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--a)}.wave i{width:4px;height:4px;border-radius:4px;background:#dca187;animation:b .7s ease infinite alternate}@keyframes b{to{transform:scaleY(4)}}input{width:100%;border:0;padding:6px;background:white;font-size:16px}
-#pop{position:fixed;z-index:5;display:flex;gap:5px;padding:6px;border-radius:15px;background:white;box-shadow:0 4px 17px #41270936;border:1px solid #cfbcc9;max-width:95vw;flex-wrap:wrap;justify-content:center}#pop button{background:#eaddff;color:#502578;min-width:52px;min-height:41px;border-radius:11px;font-size:18px}#pop .remove{background:#fce9da;color:#903f24;font-size:13px}#pop[hidden],[hidden]{display:none!important}.selected{outline:2px solid #9054dd}.list{margin:16px 0}.entry{padding:12px;background:white;border-radius:14px;margin:6px 0;display:flex;gap:9px;align-items:center}.entry b{flex:1;font-size:15px}.entry button{color:#7840b0;background:#f1eaff;width:40px;height:40px}.entry em{font-style:normal;color:#058153}.entry .bad{color:#c03638}
+#pop{position:fixed;z-index:5;display:flex;gap:5px;padding:6px;border-radius:15px;background:white;box-shadow:0 4px 17px #41270936;border:1px solid #cfbcc9;max-width:95vw;flex-wrap:wrap;justify-content:center}#pop button{background:#eaddff;color:#502578;min-width:52px;min-height:41px;border-radius:11px;font-size:18px}#pop[hidden],[hidden]{display:none!important}.selected{outline:2px solid #9054dd}.list{margin:16px 0}.entry{padding:12px;background:white;border-radius:14px;margin:6px 0;display:flex;gap:9px;align-items:center}.entry b{flex:1;font-size:15px}.entry button{color:#7840b0;background:#f1eaff;width:40px;height:40px}.entry em{font-style:normal;color:#058153}.entry .bad{color:#c03638}
 #game.compact{gap:4px;--act:42px}.compact .tile{height:39px;font-size:15px;padding:2px 6px}.compact .space{height:4px}.compact #prompt{font-size:16px}.compact #tries{margin:1px auto}.compact .answer{font-size:17px;padding:6px}.compact #play{gap:4px}.compact .nav{height:35px}
 @media(max-height:680px){#game{gap:4px}.space{height:7px}.tile{font-size:15px}.result{font-size:16px}}
 
@@ -210,7 +210,7 @@ function driveRecognition(r,opts){
  function wait(ms){
   if(!active())return;
   clearTimeout(watch);
-  const left=22000-(performance.now()-started);
+  const left=ms;
   watch=setTimeout(()=>settle(false),Math.max(1,Math.min(left,ms)));
  }
  function listening(){
@@ -241,7 +241,7 @@ function driveRecognition(r,opts){
   if(!issue)wait(appleMobile?4500:3500);
  };
  r.onresult=event=>{
-  if(!active()||complete)return;
+  if(!active())return;
   const parts=snapshotSpeech(event.results);
   if(!parts.length)return;
   if(issue==='nomatch'||issue==='no-speech')issue='';
@@ -249,11 +249,11 @@ function driveRecognition(r,opts){
   listening();activity=true;
   last=parts;complete=parts.every(p=>p.isFinal);
   const live=!audioEnded&&!complete;
-  preview(parts,live);onSpeech(live);
+  preview(parts,live);if(!active())return;onSpeech(live);
   if(!live)processing();
   // Wait for the native end on iOS, even after a successful final result.
   // Interrupting a healthy session can break subsequent attempts in WebKit.
-  if(complete&&!appleMobile)return settle(false);
+  if(complete&&!appleMobile&&!r.continuous)return settle(false);
   wait(complete||audioEnded?4800:7800);
  };
  r.onnomatch=()=>{
@@ -331,7 +331,7 @@ const L=i=>words[i][lang],stepName=i=>i?L(2)+(lang===4||lang===5?i+'步':' '+i):
 function save(){try{localStorage.setItem(storeKey,JSON.stringify({lang,review:[...review]}))}catch{persist=false}}
 function btn(a,label,cl='',ic=''){return '<button class="'+cl+'" data-a="'+a+'" aria-label="'+esc(label)+'">'+(ic?icon(ic):'')+(cl.includes('nav')||cl==='sound'||cl==='hear'?'':label)+'</button>'}
 function home(){halt();phase='home';root.id='root';document.documentElement.lang=locales[lang];document.title=L(1)+' · '+L(0)
-root.innerHTML='<header><div class="brand"><span class="logo">가</span>'+L(0)+'</div><select id="lang" aria-label="Language">'+languages.map((v,i)=>'<option value="'+i+'" '+(i==lang?'selected':'')+'>'+v+'</option>').join('')+'</select></header><div class="hero"><h1>'+L(1)+'</h1><p>'+['6 ขั้น','6개 스텝','6 steps','全6ステップ','共6步','共6步','6 bước'][lang]+'　·　'+DB.length+' '+L(3)+'</p>'+$('rabbit').innerHTML+'</div><p class="hint">'+G(0)+'<br>'+G(1)+'</p><section class="decks">'+[1,2,3,4,5,6].map(i=>'<div class="deckWrap"><button class="deck" data-a="open'+i+'"><i>'+icon('pen')+'</i>'+stepName(i)+'<small>'+DB.filter(d=>d.k==i).length+' '+L(3)+'</small></button>'+infoBtn(i)+'</div>').join('')+'</section>'+(deck.length&&pos<deck.length?btn('continue',L(29)+' · '+stepName(step)+' '+(pos+1)+' / '+deck.length,'review','pen'):'')+(review.size?btn('start0',L(16)+' · '+review.size,'review','reset'):'')+'<p class="hint" style="text-align:center">'+(lang===1?L(30):L(28))+(persist?'':'<br>'+L(35))+'</p>'
+root.innerHTML='<header><div class="brand"><span class="logo">가</span>'+L(0)+'</div><select id="lang" aria-label="Language">'+languages.map((v,i)=>'<option value="'+i+'" '+(i==lang?'selected':'')+'>'+v+'</option>').join('')+'</select></header><div class="hero"><h1>'+L(1)+'</h1><p>'+['6 ขั้น','6개 스텝','6 steps','全6ステップ','共6步','共6步','6 bước'][lang]+'　·　'+DB.length+' '+L(3)+'</p>'+$('rabbit').innerHTML+'</div><p class="hint">'+G(0)+'<br>'+G(1)+'</p><section class="decks">'+[1,2,3,4,5,6].map(i=>'<div class="deckWrap"><button class="deck" data-a="open'+i+'"><i>'+icon('pen')+'</i>'+stepName(i)+'<small>'+DB.filter(d=>d.k==i).length+' '+L(3)+'</small></button>'+infoBtn(i)+'</div>').join('')+'</section>'+(deck.length&&pos<deck.length?btn('continue',L(29)+' · '+stepName(step)+' '+(pos+1)+' / '+deck.length,'review','pen'):'')+(review.size?btn('start0',L(16)+' · '+review.size,'review','reset'):'')+'<p class="hint" style="text-align:center">'+(lang===1?L(30):L(28))+(persist?'':'<br>'+L(35))+'</p><div style="text-align:center;color:#846f62;font-size:14px;font-weight:600;padding:8px 0 18px">V13</div>'
 $('lang').onchange=e=>{lang=+e.target.value;save();home()};window.scrollTo(0,0)}
 const gText=`เลือกขั้นเพื่อเลือกไวยากรณ์ที่ต้องการฝึก|스텝을 눌러 연습할 문법을 선택하세요.|Choose a step to select grammar to practice.|ステップを押して練習する文法を選びます。|选择步骤后勾选要练习的语法。|選擇步驟後勾選要練習的文法。|Chọn bước để chọn ngữ pháp cần luyện.
 แตะ ⓘ เพื่อดูไวยากรณ์และตัวอย่าง|ⓘ를 누르면 목표 문법과 예문을 볼 수 있어요.|Tap ⓘ for grammar and examples.|ⓘ で文法と例文を確認できます。|点按 ⓘ 查看语法与例句。|點選 ⓘ 查看文法與例句。|Nhấn ⓘ để xem ngữ pháp và ví dụ.
@@ -436,11 +436,18 @@ function arrange(){closePop();let scroll=$('bank')?.scrollTop||0
  $('actions').innerHTML='<div class="pair">'+btn('reset',L(7),'purple','reset')+btn('reveal',L(8),'green','check')+'</div><div class="result" id="msg" role="status"></div>';fit();$('bank').scrollTop=scroll;feedback(st.flag)}
 function feedback(v){let el=$('msg');if(!el)return;el.className='result '+(v===true?'yes':v===false?'no':v?'note':'');el.innerHTML=typeof v==='boolean'?'<span class="sign">'+(v?'○':'✕')+'</span>'+L(v?9:10):esc(v||'')}
 function closePop(){pop.hidden=true;document.querySelector('.selected')?.classList.remove('selected')}
+function cancelChoice(){
+ const selected=root.querySelector('#slots .selected')
+ closePop()
+ if(!selected||phase!=='quiz'||st.shown)return
+ const i=Number(selected.dataset.a.slice(4))
+ if(!q.u[i][4]&&st.slots.includes(i))remove(i)
+}
 function choose(i){
  closePop();let el=root.querySelector('[data-a="edit'+i+'"]'),u=q.u[i]
  if(!u[3].length){if(!u[4])remove(i);return}
  el.classList.add('selected')
- pop.innerHTML=u[3].map((s,j)=>btn('opt'+i+'-'+j,s)).join('')+(u[4]?'':btn('rm'+i,L(15),'remove'))
+ pop.innerHTML=u[3].map((s,j)=>btn('opt'+i+'-'+j,s)).join('')
  pop.hidden=false;const b=el.getBoundingClientRect(),h=pop.offsetHeight
  pop.style.left=Math.max(6,Math.min(innerWidth-pop.offsetWidth-6,b.left+(b.width-pop.offsetWidth)/2))+'px'
  pop.style.top=(b.bottom+h+8>innerHeight?b.top-h-5:b.bottom+5)+'px'
@@ -456,7 +463,7 @@ function endDrag(){
 }
 document.addEventListener('pointerdown',e=>{
  ignoreTap=false
- if(!e.isPrimary||e.button!==0||drag||phase!=='quiz'||st.shown||st.passed||st.tries>=3)return
+ if(!pop.hidden||!e.isPrimary||e.button!==0||drag||phase!=='quiz'||st.shown||st.passed||st.tries>=3)return
  const source=e.target.closest('#slots .slot:not(.fixed),#bank .tile')
  if(!source)return
  const rack=$('slots')
@@ -508,7 +515,6 @@ window.addEventListener('resize',endDrag)
 
 function edit(a,i,target){
  if(st.shown||st.passed||st.tries>=3)return
- if(a==='rm')return remove(i)
  if(a==='edit')return choose(i)
  if(a==='add'){if(st.slots.includes(i))return;const slot=target??st.slots.indexOf(-1);if(st.slots[slot]!==-1||q.u[i][4])return;st.slots[slot]=i}
  else st.end[i]=q.u[i][3][+a.split('-')[1]]
@@ -604,7 +610,7 @@ function results(){
 function back(){
  if(infoDialog.open)return infoDialog.close()
  if(phase==='pick')return home()
- if(!pop.hidden)return closePop()
+ if(!pop.hidden)return cancelChoice()
  if(phase==='home')return
  if(phase==='quiz'&&st.shown){halt();let tries=st.tries;states[pos]=makeState(q);states[pos].tries=Math.min(tries,2);enter();return}
  if(pos>0){pos--;enter()}else if(step)selectGrammar(step);else home()
@@ -612,7 +618,7 @@ function back(){
 let voice=null,audioToken=0,listenToken=0,recognition=null,spinning=false,voTimer
 function stopAudio(){audioToken++;clearTimeout(voTimer);if(voice){voice.onend=voice.onerror=null;voice=null;try{speechSynthesis.cancel()}catch{}micGate.played()}}
 function stopMic(){
- listenToken++;clearTimeout(timer);spinning=false
+ listenToken++;clearTimeout(timer);spinning=false;finishListening=null
  if(recognition){micGate.release(recognition);recognition=null}
  if($('rec')&&!st.manual){$('rec').innerHTML=st.heard||'—';speechButton()}
 }
@@ -672,47 +678,106 @@ function type(){
  st.manual=true;$('rec').innerHTML='<input id="typed" autocomplete="off" lang="ko" placeholder="'+L(21)+'">';speechButton()
  const input=$('typed');input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&input.value.trim())grade(input.value.trim())};input.focus()
 }
+let permissionTask=null,micPermission='unknown',finishListening=null
+function requestMicPermission(){
+ if(permissionTask)return permissionTask
+ if(appleMobile||micPermission==='granted'||!navigator.mediaDevices?.getUserMedia)return null
+ try{
+  permissionTask=Promise.resolve(navigator.mediaDevices.getUserMedia({audio:true,video:false})).then(stream=>{
+   stream.getTracks().forEach(track=>track.stop())
+   micPermission='granted';return true
+  },e=>!['SecurityError','NotAllowedError'].includes(e.name)).finally(()=>{permissionTask=null})
+  return permissionTask
+ }catch(e){return Promise.resolve(!['SecurityError','NotAllowedError'].includes(e.name))}
+}
 function speak(){
  if(st.manual){if($('typed').value.trim())grade($('typed').value.trim());return}
- if(spinning){stopMic();feedback(st.say??st.flag);return}
+ if(spinning){finishListening?.();return}
  stopAudio();const API=window.SpeechRecognition||window.webkitSpeechRecognition
  if(!API)return feedback(L(24))
  const key=++listenToken
+ let previous=[],text='',ending=false,failures=0,tailTimer
+ const valid=()=>key===listenToken&&spinning
  spinning=true;speechButton();feedback('');$('rec').textContent='…'
+ function finish(){
+  if(!valid())return
+  clearTimeout(tailTimer);stopMic()
+  if(norm(text))grade(text)
+  else feedback(L(25))
+ }
+ finishListening=()=>{
+  if(ending)return finish()
+  ending=true
+  if(!recognition||cueTasks.has(recognition))return finish()
+  // Allow the recognizer to flush its last syllable on a manual stop.
+  tailTimer=setTimeout(finish,900)
+  try{recognition.stop()}catch{finish()}
+ }
  function launch(retried){
- if(key!==listenToken)return
- if(micGate.delay()){timer=setTimeout(()=>launch(retried),micGate.delay()+5);return}
- let r
- try{r=new API();r.lang='ko-KR';r.continuous=false;r.interimResults=true;try{r.maxAlternatives=retried?20:100}catch{}}
- catch{stopMic();return feedback(L(24))}
- recognition=r
- const current=()=>key===listenToken&&r===recognition
- function fail(code){
- if(!current())return
- const denied=['service-not-allowed','not-allowed'].includes(code)
- if(!denied&&!retried&&!document.hidden&&['audio-capture','aborted','network','start-failed','empty'].includes(code)){
- micGate.release(r);recognition=null;$('rec').textContent=reconnectingLabel[lang];timer=setTimeout(()=>launch(true),appleMobile?1050:550);return}
- stopMic();feedback(L(denied?23:['empty','no-speech','nomatch'].includes(code)?25:36))
+  if(!valid()||ending)return
+  if(micGate.delay()){timer=setTimeout(()=>launch(retried),micGate.delay()+5);return}
+  if(!appleMobile)try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
+  let r
+  try{r=new API();r.lang='ko-KR';r.continuous=!appleMobile;r.interimResults=true
+   try{r.maxAlternatives=retried?20:100}catch{try{r.maxAlternatives=20}catch{}}
+  }catch{stopMic();return feedback(L(24))}
+  recognition=r
+  const current=()=>valid()&&r===recognition
+  let recent=[],started=performance.now()
+  function read(parts){
+   if(!current()||!parts.length)return
+   recent=parts;failures=0
+   const all=[...previous,...parts].slice(-32)
+   text=bestText(all)
+   $('rec').textContent=text
+   // A fresh full sentence may follow a false start, even in the same result.
+   for(let start=0;start<all.length;start++){
+    const group=all.slice(start),words=group.map(p=>p[0].transcript)
+    const test=t=>{if(!acceptable(t))return false;text=t;finish();return true}
+    if(test(words.join(' ')))return
+    for(let i=0;i<group.length;i++){
+     const original=words[i]
+     for(const alt of group[i].slice(1)){
+      words[i]=alt.transcript
+      if(test(words.join(' ')))return
+     }
+     words[i]=original
+    }
+   }
+  }
+  function resume(code=''){
+   if(!current())return
+   if(ending)return finish()
+   const denied=['service-not-allowed','not-allowed'].includes(code)
+   if(denied)micPermission='unknown'
+   const transient=['network','audio-capture','aborted','start-failed'].includes(code)
+   if(document.hidden||denied||code&& !transient && !['nomatch','no-speech'].includes(code)||transient&&++failures>1){
+    stopMic();feedback(L(denied?23:36));return
+   }
+   previous=[...previous,...recent].slice(-16)
+   micGate.release(r);recognition=null
+   const slow=!!code||(!recent.length&&performance.now()-started<1500)
+   if(!text)$('rec').textContent=reconnectingLabel[lang]
+   timer=setTimeout(()=>launch(true),slow?(appleMobile?1050:550):0)
+  }
+  driveRecognition(r,{current,lang,retried,onSpeech(){},onReady(){
+   if(text||ending)return
+   const dots=Array.from({length:8},(_,i)=>'<i style="animation-delay:-'+i*.12+'s"></i>').join('')
+   $('rec').innerHTML='<div class="wave">'+dots+icon('mic')+dots+'</div>'},
+   preview:read,processing(){},onError:resume,finishTurn(){resume()}
+  })
  }
- driveRecognition(r,{current,lang,retried,onSpeech(){},onReady(){
- const dots=Array.from({length:8},(_,i)=>'<i style="animation-delay:-'+i*.12+'s"></i>').join('')
- $('rec').innerHTML='<div class="wave">'+dots+icon('mic')+dots+'</div>'},
- preview(parts){$('rec').textContent=bestText(parts)},processing(){},onError:fail,
- finishTurn(parts){
- if(!current())return
- if(!parts.length)return fail('empty')
- let best=bestText(parts)
- for(let i=0;i<parts.length&&!acceptable(best);i++)for(const alt of parts[i]){
- let t=parts.map((p,j)=>j===i?alt.transcript:p[0].transcript).join(' ')
- if(acceptable(t)){best=t;break}}
- stopMic();grade(best)
- }})
- }
- launch(false)
+ const task=requestMicPermission()
+ if(!task)launch(false)
+ else task.then(ok=>{if(!valid())return;if(ok)launch(false);else{stopMic();feedback(L(23))}})
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-a]')
- if(!b){if(!pop.contains(e.target))closePop();return}
+ if(!pop.hidden&&!pop.contains(e.target)){
+  cancelChoice()
+  return
+ }
+ if(!b)return
  const a=b.dataset.a;closePop()
  if(a.startsWith('info'))grammarInfo(+a.slice(4))
  else if(a==='dismiss')infoDialog.close()
@@ -731,7 +796,7 @@ document.addEventListener('click',e=>{
  else if(a==='next'||a==='later')go(a==='later')
  else if(a==='reveal')reveal()
  else if(a==='reset'&&!st.passed&&st.tries<3){let t=st.tries,bank=st.bank;states[pos]=st=makeState(q);st.tries=t;st.bank=bank;arrange()}
- else {let m=a.match(/^(edit|add|rm|opt)(\d+)/);if(m)edit(m[1]==='opt'?a:m[1],+m[2])}
+ else {let m=a.match(/^(edit|add|opt)(\d+)/);if(m)edit(m[1]==='opt'?a:m[1],+m[2])}
 })
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();stopAudio()}})
 window.addEventListener('pagehide',()=>{stopMic();stopAudio()})
