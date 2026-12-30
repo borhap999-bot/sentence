@@ -20,12 +20,12 @@
 #slots .drag-preview .dropHere .end{color:#1654ad}
 #slots .drag-preview .dropHere .ask{color:#b74429}
 .grade-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:clamp(28px,8.4vw,33px);aspect-ratio:1;border-radius:31%;color:white}
-.grade-mark svg{display:block;width:73%;height:73%}
-.grade-mark.correct{background:#007649}
-.grade-mark.wrong{background:#d01f38}
+.grade-mark svg{display:block;width:100%;height:100%}
+.grade-mark.correct{color:#008452;background:transparent}
+.grade-mark.wrong{color:#d01f38;background:transparent}
 .grade-mark.skipped{background:#edf0f3;color:#58616d}
 .entry>.grade-mark{margin-right:3px}
-#msg .grade-mark{width:clamp(26px,3.95svh,31px)}
+#msg .grade-mark{width:clamp(29px,4.2svh,35px)}
 @media(max-width:360px){.entry>.grade-mark{width:27px;margin-right:2px}}
 
 .floatingWord{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-110%);box-shadow:0 5px 17px #422b2533;background:#fff;border:2px solid #b44628;opacity:.95}
@@ -614,7 +614,7 @@ function applyLanguages(){
 function save(){try{localStorage.setItem(storeKey,JSON.stringify({lang,promptLang,review:[...review]}))}catch{persist=false}}
 function btn(a,label,cl='',ic=''){return '<button class="'+cl+'" data-a="'+a+'" aria-label="'+esc(label)+'">'+(ic?icon(ic):'')+(cl.includes('nav')||cl==='sound'||cl==='hear'?'':label)+'</button>'}
 function home(){halt();phase='home';root.id='root';document.documentElement.lang=locales[lang];document.title=L(1)+' · '+L(0)
-root.innerHTML='<header><div class="brand"><span class="logo">가</span>'+L(0)+'</div>'+languageButton()+'</header><div class="hero"><h1>'+L(1)+'</h1><p>'+['6 ขั้น','6개 스텝','6 steps','全6ステップ','共6步','共6步','6 bước'][lang]+'　·　'+DB.length+' '+L(3)+'</p>'+$('rabbit').innerHTML+'</div><p class="hint">'+G(0)+'<br>'+G(1)+'</p><section class="decks">'+[1,2,3,4,5,6].map(i=>'<div class="deckWrap"><button class="deck" data-a="open'+i+'"><i>'+icon('pen')+'</i>'+stepName(i)+'<small>'+DB.filter(d=>d.k==i).length+' '+L(3)+'</small></button>'+infoBtn(i)+'</div>').join('')+'</section>'+(deck.length&&pos<deck.length?btn('continue',L(29)+' · '+stepName(step)+' '+(pos+1)+' / '+deck.length,'review','pen'):'')+(review.size?btn('start0',L(16)+' · '+review.size,'review','reset'):'')+'<p class="hint" style="text-align:center">'+L(28)+(persist?'':'<br>'+L(35))+'</p><div style="text-align:center;color:#846f62;font-size:14px;font-weight:600;padding:8px 0 18px">V22</div>'
+root.innerHTML='<header><div class="brand"><span class="logo">가</span>'+L(0)+'</div>'+languageButton()+'</header><div class="hero"><h1>'+L(1)+'</h1><p>'+['6 ขั้น','6개 스텝','6 steps','全6ステップ','共6步','共6步','6 bước'][lang]+'　·　'+DB.length+' '+L(3)+'</p>'+$('rabbit').innerHTML+'</div><p class="hint">'+G(0)+'<br>'+G(1)+'</p><section class="decks">'+[1,2,3,4,5,6].map(i=>'<div class="deckWrap"><button class="deck" data-a="open'+i+'"><i>'+icon('pen')+'</i>'+stepName(i)+'<small>'+DB.filter(d=>d.k==i).length+' '+L(3)+'</small></button>'+infoBtn(i)+'</div>').join('')+'</section>'+(deck.length&&pos<deck.length?btn('continue',L(29)+' · '+stepName(step)+' '+(pos+1)+' / '+deck.length,'review','pen'):'')+(review.size?btn('start0',L(16)+' · '+review.size,'review','reset'):'')+'<p class="hint" style="text-align:center">'+L(28)+(persist?'':'<br>'+L(35))+'</p><div style="text-align:center;color:#846f62;font-size:14px;font-weight:600;padding:8px 0 18px">V24</div>'
 window.scrollTo(0,0)}
 const gText=`เลือกขั้นเพื่อเลือกไวยากรณ์ที่ต้องการฝึก|스텝을 눌러 연습할 문법을 선택하세요.|Choose a step to select grammar to practice.|ステップを押して練習する文法を選びます。|选择步骤后勾选要练习的语法。|選擇步驟後勾選要練習的文法。|Chọn bước để chọn ngữ pháp cần luyện.
 แตะ ⓘ เพื่อดูไวยากรณ์และตัวอย่าง|ⓘ를 누르면 목표 문법과 예문을 볼 수 있어요.|Tap ⓘ for grammar and examples.|ⓘ で文法と例文を確認できます。|点按 ⓘ 查看语法与例句。|點選 ⓘ 查看文法與例句。|Nhấn ⓘ để xem ngữ pháp và ví dụ.
@@ -733,7 +733,7 @@ function arrange(){endDrag();hideMeanings();closePop();let scroll=$('bank')?.scr
  $('actions').innerHTML=hintButton()+'<div class="pair">'+btn('reset',L(7),'purple','reset')+btn('reveal',L(8),'green','check')+'</div><div class="result" id="msg" role="status"></div>';wireHold();fit();$('bank').scrollTop=scroll;feedback(st.flag)}
 function gradeMark(value,compact=false){
  const kind=value===true?'correct':value===false?'wrong':'skipped'
- const shape=value===true?'<circle cx="12" cy="12" r="8.2"/>':value===false?'<path d="M5 5 19 19M19 5 5 19"/>':'<path d="M5 12H19"/>'
+ const shape=value===true?'<circle cx="12" cy="12" r="8.7"/>':value===false?'<path d="M4.8 4.8 19.2 19.2M19.2 4.8 4.8 19.2"/>':'<path d="M5 12H19"/>'
  const label=compact?'aria-hidden="true"':'role="img" aria-label="'+esc(L(value===true?9:value===false?10:33))+'"'
  return '<span class="grade-mark '+kind+'" '+label+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true" focusable="false">'+shape+'</svg></span>'
 }
@@ -981,17 +981,34 @@ group([281,282],'1111')
 group([170,220],'111')
 function orders(d){
  if(d.orders)return d.orders
- const base=d.u.map((_,i)=>i),out=[base],add=a=>{if(!out.some(b=>b.join()==a.join()))out.push(a)}
- const sizes=d.sizes||(!d.fresh&&phraseGroups[d.id])
+ const base=d.u.map((_,i)=>i),out=[base],add=a=>{if(a.length===base.length&&new Set(a).size===a.length&&a.every(j=>base.includes(j))&&!out.some(b=>b.join()==a.join()))out.push(a)}
+ // Preserve noun phrases and leave the predicate at the end.
+ const naturalGroups={
+  55:'11',138:'121',150:'11',158:'13',165:'13',
+  242:'21',244:'21',250:'21',263:'112',296:'11',302:'11',
+  344:'11',345:'11',398:'111',412:'111',381:'2111',382:'111',
+  267:'11',268:'11',278:'21',281:'11',282:'11',
+  306:'11',307:'11',308:'111',309:'11',315:'111',316:'11',317:'21',
+  318:'112',319:'112',320:'112',321:'112',322:'112',323:'112',324:'112',325:'112',
+  348:'11',349:'11',351:'11',352:'11',354:'11',356:'11',358:'11',360:'11',362:'11',365:'11',366:'11',367:'11'
+ }
+ const sizes=naturalGroups[d.row]||d.sizes||(!d.fresh&&phraseGroups[d.id])
+ const tail=d.tail||(d.u.at(-2)?.[0]==='안'?2:1)
  if(sizes){
  let m=0,units=[...sizes].map(n=>base.slice(m,m+=+n))
- if(m===base.length-(d.tail||1)){
+ if(m===base.length-tail){
  const rec=(path,rest)=>{if(!rest.length)return add([...path.flat(),...base.slice(m)]);rest.forEach((u,k)=>rec([...path,u],rest.filter(v=>u!==v)))}
  rec([],units)
  }}
+ const variants={
+  42:['162345','126345','134526'],165:['21345'],342:['213456'],
+  384:['3124'],331:['142356','412356'],
+  394:['21345'],411:['14235']
+ }
+ for(const code of variants[d.row]||[])add([...code].map(c=>+c-1))
  if(d.fresh)return d.orders=out
  const extra={
-  25:['1423'],26:['1423'],27:['1423'],28:['15234','12534','13425'],
+  25:['1423'],26:['1423'],27:['1423'],
   133:['23415'],138:['23415'],140:['345126'],141:['345126'],142:['23415'],143:['23415'],
   221:['156423'],225:['15423'],
  }
@@ -1008,6 +1025,9 @@ function orders(d){
 // Reversing a coordinated pair moves 하고 to the first noun and inflects the second.
 const pairs=new Map(DB.filter(d=>d.pair).map(d=>[d.id,d.pair]))
 for(const d of DB){
+ if(d.row===392){
+  for(const j of [1,2])d.u[j][3]=['하고','그리고','은','는']
+ }
  if(!d.pair)continue
  const [a,b,end]=d.pair
  const opts=[...new Set([...d.u[a][3],...d.u[b][3],end])]
@@ -1034,6 +1054,12 @@ function answerForms(d){
  for(const list of orders(d)){
   const parts=list.map(i=>d.u[i][0])
   add(parts)
+  if(d.row===392){
+   const flipped=parts.slice()
+   flipped.splice(list.indexOf(0),3,'저하고','여자','친구는')
+   add(flipped)
+  }
+  if(d.row===193)add(['지훈하고','민지는','학생이에요'])
   if(!pairs.has(d.id))continue
   const [a,b,end]=pairs.get(d.id),j=list.indexOf(a)
   if(list[j+1]!==b)continue
