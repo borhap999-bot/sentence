@@ -375,7 +375,7 @@ function applyLanguages(){
 function save(){try{localStorage.setItem(storeKey,JSON.stringify({lang,promptLang,review:[...review]}))}catch{persist=false}}
 function btn(a,label,cl='',ic=''){return '<button class="'+cl+'" data-a="'+a+'" aria-label="'+esc(label)+'">'+(ic?icon(ic):'')+(cl.includes('nav')||cl==='sound'||cl==='hear'?'':label)+'</button>'}
 function home(){halt();phase='home';root.id='root';document.documentElement.lang=locales[lang];document.title=L(1)+' · '+L(0)
-root.innerHTML='<header><div class="brand"><span class="logo">가</span>'+L(0)+'</div>'+languageButton()+'</header><div class="hero"><h1>'+L(1)+'</h1><p>'+['6 ขั้น','6개 스텝','6 steps','全6ステップ','共6步','共6步','6 bước'][lang]+'　·　'+DB.length+' '+L(3)+'</p>'+$('rabbit').innerHTML+'</div><p class="hint">'+G(0)+'<br>'+G(1)+'</p><section class="decks">'+[1,2,3,4,5,6].map(i=>'<div class="deckWrap"><button class="deck" data-a="open'+i+'"><i>'+icon('pen')+'</i>'+stepName(i)+'<small>'+DB.filter(d=>d.k==i).length+' '+L(3)+'</small></button>'+infoBtn(i)+'</div>').join('')+'</section>'+(deck.length&&pos<deck.length?btn('continue',L(29)+' · '+stepName(step)+' '+(pos+1)+' / '+deck.length,'review','pen'):'')+(review.size?btn('start0',L(16)+' · '+review.size,'review','reset'):'')+'<p class="hint" style="text-align:center">'+L(28)+(persist?'':'<br>'+L(35))+'</p><div style="text-align:center;color:#846f62;font-size:14px;font-weight:600;padding:8px 0 18px">V17</div>'
+root.innerHTML='<header><div class="brand"><span class="logo">가</span>'+L(0)+'</div>'+languageButton()+'</header><div class="hero"><h1>'+L(1)+'</h1><p>'+['6 ขั้น','6개 스텝','6 steps','全6ステップ','共6步','共6步','6 bước'][lang]+'　·　'+DB.length+' '+L(3)+'</p>'+$('rabbit').innerHTML+'</div><p class="hint">'+G(0)+'<br>'+G(1)+'</p><section class="decks">'+[1,2,3,4,5,6].map(i=>'<div class="deckWrap"><button class="deck" data-a="open'+i+'"><i>'+icon('pen')+'</i>'+stepName(i)+'<small>'+DB.filter(d=>d.k==i).length+' '+L(3)+'</small></button>'+infoBtn(i)+'</div>').join('')+'</section>'+(deck.length&&pos<deck.length?btn('continue',L(29)+' · '+stepName(step)+' '+(pos+1)+' / '+deck.length,'review','pen'):'')+(review.size?btn('start0',L(16)+' · '+review.size,'review','reset'):'')+'<p class="hint" style="text-align:center">'+L(28)+(persist?'':'<br>'+L(35))+'</p><div style="text-align:center;color:#846f62;font-size:14px;font-weight:600;padding:8px 0 18px">V19</div>'
 window.scrollTo(0,0)}
 const gText=`เลือกขั้นเพื่อเลือกไวยากรณ์ที่ต้องการฝึก|스텝을 눌러 연습할 문법을 선택하세요.|Choose a step to select grammar to practice.|ステップを押して練習する文法を選びます。|选择步骤后勾选要练习的语法。|選擇步驟後勾選要練習的文法。|Chọn bước để chọn ngữ pháp cần luyện.
 แตะ ⓘ เพื่อดูไวยากรณ์และตัวอย่าง|ⓘ를 누르면 목표 문법과 예문을 볼 수 있어요.|Tap ⓘ for grammar and examples.|ⓘ で文法と例文を確認できます。|点按 ⓘ 查看语法与例句。|點選 ⓘ 查看文法與例句。|Nhấn ⓘ để xem ngữ pháp và ví dụ.
@@ -807,10 +807,37 @@ function requestMicPermission(){
   return permissionTask
  }catch(e){return Promise.resolve(!['SecurityError','NotAllowedError'].includes(e.name))}
 }
+// Some recognizers emit a sequence of expanding snapshots instead of fragments.
+function mergeSpeech(parts){
+ const out=[]
+ const target=norm(st.alt||q.ko)
+ for(const p of parts){
+  const next=norm(p[0].transcript)
+  if(!next)continue
+  const last=out.length&&norm(out[out.length-1][0].transcript)
+  if(last&&next.startsWith(last)&&!target.includes(last+last))out.pop()
+  out.push(p)
+ }
+ return out
+}
+function spokenAttempt(parts){
+ const words=bestText(parts).split(/\s+/)
+ const expected=norm(st.alt||q.ko)
+ let start=0
+ for(let i=1;i<words.length;i++){
+  const first=norm(words[start])
+  if(first&&first===norm(words[i])&&expected.indexOf(first)===expected.lastIndexOf(first))start=i
+ }
+ return words.slice(start).join(' ')
+}
 function speak(){
  if(st.manual){if($('typed').value.trim())grade($('typed').value.trim());return}
  if(spinning){finishListening?.();return}
- stopAudio();const API=window.SpeechRecognition||window.webkitSpeechRecognition
+ stopAudio()
+ // Clear the previous speaking attempt without touching the arrangement.
+ st.heard='';st.say=''
+ stopMic();feedback('');fit()
+ const API=window.SpeechRecognition||window.webkitSpeechRecognition
  if(!API)return feedback(L(24))
  const key=++listenToken
  let previous=[],text='',ending=false,failures=0,tailTimer
@@ -844,8 +871,10 @@ function speak(){
   function read(parts){
    if(!current()||!parts.length)return
    recent=parts;failures=0
-   const all=[...previous,...parts].slice(-32)
-   text=bestText(all)
+   const all=mergeSpeech([...previous,...parts]).slice(-32)
+   if(!all.length)return
+   text=spokenAttempt(all)
+   if(acceptable(text))return finish()
    $('rec').textContent=text
    // A fresh full sentence may follow a false start, even in the same result.
    for(let start=0;start<all.length;start++){
@@ -871,7 +900,7 @@ function speak(){
    if(document.hidden||denied||code&& !transient && !['nomatch','no-speech'].includes(code)||transient&&++failures>1){
     stopMic();feedback(L(denied?23:36));return
    }
-   previous=[...previous,...recent].slice(-16)
+   previous=mergeSpeech([...previous,...recent]).slice(-16)
    micGate.release(r);recognition=null
    const slow=!!code||(!recent.length&&performance.now()-started<1500)
    if(!text)$('rec').textContent=reconnectingLabel[lang]
