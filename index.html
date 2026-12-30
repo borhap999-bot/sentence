@@ -4,14 +4,30 @@
 #game{display:flex;flex-direction:column;height:min(var(--vh,100svh),940px);gap:clamp(4px,1vh,10px)}.nav{height:clamp(36px,6svh,48px);aspect-ratio:1;border-radius:13px;font-size:19px;box-shadow:0 2px 7px #66330109}.title{display:grid;grid-template-columns:auto 1fr auto}.mode{color:var(--a);font-size:clamp(14px,4vw,19px);font-weight:800;justify-content:center;line-height:1.15}.bar{font-size:18px;font-weight:800;margin-top:3px}.bar b{font-size:15px;color:var(--b)}.track{margin-top:5px;background:#ffe9d4;border-radius:20px;height:7px}.track div{height:100%;background:var(--a);border-radius:20px}
 #visual{width:100%;object-fit:cover;border-radius:19px;flex:1 1 auto;height:0;max-height:min(32svh,305px);min-height:0;display:block}#prompt{text-align:center;font-size:clamp(17px,5vw,22px);font-weight:750;line-height:1.34;overflow-wrap:anywhere;text-wrap:balance}#context{color:#88492e;font-weight:800;text-align:center;font-size:clamp(19px,5.4vw,24px);line-height:1.32;padding:3px 0}#slots+#context{margin-top:clamp(2px,1svh,10px)}.compact #context{padding:0;font-size:18px}#context:empty{display:none}
 #play{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}.rack{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;align-items:center;align-content:flex-start}.tile{font-size:clamp(16px,4.6vw,21px);font-weight:780;border-radius:13px;height:clamp(42px,6.3svh,54px);min-width:58px;padding:3px 8px;white-space:nowrap;gap:3px;flex:1 0 auto;max-width:100%;display:flex;align-items:center;justify-content:center}.tile.wide{font-size:clamp(14px,4.15vw,18px)}.slot{background:#fffdfa;border:1px solid #e4cdbd}.empty{background:#fffaf5;border:1.6px dashed #c79878;color:#a48a7a;font-size:15px}.fixed{background:#fff0dc}.end{display:inline-grid;place-items:center;min-width:27px;height:30px;color:#1f5bc1;background:#eff5ff;border-radius:8px;padding:0 3px}.ask{color:#b74429;background:white;border:1.6px solid #9562d2}.bank .tile{box-shadow:inset 0 -2px #0000000a}.bank{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c49172 #fff4e2}.space{height:clamp(16px,4svh,38px)}#tries{display:flex;justify-content:center;gap:10px;margin:5px auto}#tries i{border:2px solid #8e8a85;height:17px;width:17px;border-radius:50%}#tries .spent{background:#ff8200;border-color:#ff8200}
-#actions{display:grid;gap:6px;margin-top:auto}#actions button,.pair button,.big{height:var(--act);color:white;font-size:clamp(13px,3.95vw,17px);flex:1;border-radius:15px}.pair{gap:8px;align-items:stretch}.purple{background:#8042bd}.green{background:#008258}.red{background:#da1534}.blue{background:#096add}.peach{background:#ffe8d5;color:var(--a)!important}.sound{background:#efe4ff;color:#8042bd!important;flex:0 0 16%!important}.result{height:var(--act);border-radius:15px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:800;line-height:1.12;text-align:center}.yes{background:#d7f8e7;color:#086d31}.no{background:#ffe1e3;color:#b81832}.sign{font:800 25px system-ui}.note{font-size:13px;background:#fff0df;color:#8e441e}.answer,.heard{display:flex;justify-content:center;text-align:center;align-items:center;min-height:var(--act);border-radius:13px;line-height:1.3;padding:10px 8px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.answer{background:#cef4e5;font-size:clamp(18px,5.4vw,25px)}.heard{background:#fff4e8;border:1px solid #f1d6bc;position:relative;max-height:17svh;padding:6px 38px 6px 8px;font-size:clamp(16px,4.7vw,20px)}#rec{overflow:auto;max-height:14svh;flex:1}#rec span{color:#e11a23}#key{position:absolute;right:3px;color:var(--a);width:34px;height:34px;border-radius:9px;border:1px solid #e6cfba}.wave{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--a)}.wave i{width:4px;height:4px;border-radius:4px;background:#dca187;animation:b .7s ease infinite alternate}@keyframes b{to{transform:scaleY(4)}}input{width:100%;border:0;padding:6px;background:white;font-size:16px}
-#pop{position:fixed;z-index:5;display:flex;gap:5px;padding:6px;border-radius:15px;background:white;box-shadow:0 4px 17px #41270936;border:1px solid #cfbcc9;max-width:95vw;flex-wrap:wrap;justify-content:center}#pop button{background:#eaddff;color:#502578;min-width:52px;min-height:41px;border-radius:11px;font-size:18px}#pop[hidden],[hidden]{display:none!important}.selected{outline:2px solid #9054dd}.list{margin:16px 0}.entry{padding:12px;background:white;border-radius:14px;margin:6px 0;display:flex;gap:9px;align-items:center}.entry b{flex:1;font-size:15px}.entry button{color:#7840b0;background:#f1eaff;width:40px;height:40px}.entry em{font-style:normal;color:#058153}.entry .bad{color:#c03638}
+#actions{display:grid;gap:6px;margin-top:auto}#actions button,.pair button,.big{height:var(--act);color:white;font-size:clamp(13px,3.95vw,17px);flex:1;border-radius:15px}.pair{gap:8px;align-items:stretch}.purple{background:#8042bd}.green{background:#008258}.red{background:#da1534}.blue{background:#096add}.peach{background:#ffe8d5;color:var(--a)!important}.sound{background:#efe4ff;color:#8042bd!important;flex:0 0 16%!important}.result{height:var(--act);border-radius:15px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:800;line-height:1.12;text-align:center}.yes{background:#d7f8e7;color:#086d31}.no{background:#ffe1e3;color:#b81832}.note{font-size:13px;background:#fff0df;color:#8e441e}.answer,.heard{display:flex;justify-content:center;text-align:center;align-items:center;min-height:var(--act);border-radius:13px;line-height:1.3;padding:10px 8px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.answer{background:#cef4e5;font-size:clamp(18px,5.4vw,25px)}.heard{background:#fff4e8;border:1px solid #f1d6bc;position:relative;max-height:17svh;padding:6px 38px 6px 8px;font-size:clamp(16px,4.7vw,20px)}#rec{overflow:auto;max-height:14svh;flex:1}#rec span{color:#e11a23}#key{position:absolute;right:3px;color:var(--a);width:34px;height:34px;border-radius:9px;border:1px solid #e6cfba}.wave{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--a)}.wave i{width:4px;height:4px;border-radius:4px;background:#dca187;animation:b .7s ease infinite alternate}@keyframes b{to{transform:scaleY(4)}}input{width:100%;border:0;padding:6px;background:white;font-size:16px}
+#pop{position:fixed;z-index:5;display:flex;gap:5px;padding:6px;border-radius:15px;background:white;box-shadow:0 4px 17px #41270936;border:1px solid #cfbcc9;max-width:95vw;flex-wrap:wrap;justify-content:center}#pop button{background:#eaddff;color:#502578;min-width:52px;min-height:41px;border-radius:11px;font-size:18px}#pop[hidden],[hidden]{display:none!important}.selected{outline:2px solid #9054dd}.list{margin:16px 0}.entry{padding:12px;background:white;border-radius:14px;margin:6px 0;display:flex;gap:9px;align-items:center}.entry b{flex:1;font-size:15px}.entry button{color:#7840b0;background:#f1eaff;width:40px;height:40px}
 #game.compact{gap:4px;--act:42px}.compact .tile{height:39px;font-size:15px;padding:2px 6px}.compact .space{height:4px}.compact #prompt{font-size:16px}.compact #tries{margin:1px auto}.compact .answer{font-size:17px;padding:6px}.compact #play{gap:4px}.compact .nav{height:35px}
 @media(max-height:680px){#game{gap:4px}.space{height:7px}.tile{font-size:15px}.result{font-size:16px}}
 
 #bank .tile,#slots .slot:not(.fixed){touch-action:none;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #bank.scrollable{padding-right:28px;background:linear-gradient(#f9ecdf,#f9ecdf) right 9px center / 6px 85% no-repeat}#bank .lifting,#slots .lifting{opacity:.35}
-#slots .dropHere{background:#d8f7eb;outline:2px solid #00815e;outline-offset:-2px}
+/* The temporary row uses the same wrapping rules without moving the original targets. */
+#slots{position:relative}
+#slots.is-previewing>.tile{opacity:0;pointer-events:none}
+#slots .drag-preview{position:absolute;top:0;left:0;width:100%;z-index:3;background:#fff9ef;pointer-events:none}
+#slots .drag-preview .tile{pointer-events:none}
+#slots .drag-preview .dropHere{color:#075640;background:#ccf7e9;outline:2.5px solid #008258;outline-offset:-2px;box-shadow:0 2px 7px #00825822;z-index:1}
+#slots .drag-preview .dropHere .end{color:#1654ad}
+#slots .drag-preview .dropHere .ask{color:#b74429}
+.grade-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:clamp(28px,8.4vw,33px);aspect-ratio:1;border-radius:31%;color:white}
+.grade-mark svg{display:block;width:73%;height:73%}
+.grade-mark.correct{background:#007649}
+.grade-mark.wrong{background:#d01f38}
+.grade-mark.skipped{background:#edf0f3;color:#58616d}
+.entry>.grade-mark{margin-right:3px}
+#msg .grade-mark{width:clamp(26px,3.95svh,31px)}
+@media(max-width:360px){.entry>.grade-mark{width:27px;margin-right:2px}}
+
 .floatingWord{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-110%);box-shadow:0 5px 17px #422b2533;background:#fff;border:2px solid #b44628;opacity:.95}
 
 .title{--side:clamp(36px,min(6svh,11.8vw),48px);--rail:calc(2 * var(--side) + 8px);grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);gap:5px}
@@ -367,7 +383,7 @@ const words=`เรียนภาษาเกาหลี|한국어 공부|Lear
 เรียนต่อ|이어하기|Continue|続ける|继续|繼續|Tiếp tục
 คำถามภาษาอังกฤษ|문제는 영어로 표시됩니다.|English prompts|英語の問題|英语题目|英語題目|Đề tiếng Anh
 คำตอบที่ถูกต้อง|모범 답안|Model answer|解答例|参考答案|參考答案|Đáp án mẫu
-เรียงถูก|배열 정답|Correct order|並べ替え正解|组句正确|組句正確|Xếp đúng
+ตอบถูก|정답|Correct|正解|答对|答對|Đúng
 ดูเฉลยแล้ว|정답 열람|Revealed|答えを確認|已看答案|已看答案|Đã xem đáp án
 ฟังช้า ๆ|느리게 듣기|Play slowly|ゆっくり聞く|慢速播放|慢速播放|Nghe chậm
 บันทึกได้เฉพาะหน้านี้|이 화면에서만 저장됩니다.|Saved for this session only.|この画面のみ保存できます。|仅本次有效。|僅本次有效。|Chỉ lưu trong phiên này.
@@ -597,7 +613,7 @@ function applyLanguages(){
 function save(){try{localStorage.setItem(storeKey,JSON.stringify({lang,promptLang,review:[...review]}))}catch{persist=false}}
 function btn(a,label,cl='',ic=''){return '<button class="'+cl+'" data-a="'+a+'" aria-label="'+esc(label)+'">'+(ic?icon(ic):'')+(cl.includes('nav')||cl==='sound'||cl==='hear'?'':label)+'</button>'}
 function home(){halt();phase='home';root.id='root';document.documentElement.lang=locales[lang];document.title=L(1)+' · '+L(0)
-root.innerHTML='<header><div class="brand"><span class="logo">가</span>'+L(0)+'</div>'+languageButton()+'</header><div class="hero"><h1>'+L(1)+'</h1><p>'+['6 ขั้น','6개 스텝','6 steps','全6ステップ','共6步','共6步','6 bước'][lang]+'　·　'+DB.length+' '+L(3)+'</p>'+$('rabbit').innerHTML+'</div><p class="hint">'+G(0)+'<br>'+G(1)+'</p><section class="decks">'+[1,2,3,4,5,6].map(i=>'<div class="deckWrap"><button class="deck" data-a="open'+i+'"><i>'+icon('pen')+'</i>'+stepName(i)+'<small>'+DB.filter(d=>d.k==i).length+' '+L(3)+'</small></button>'+infoBtn(i)+'</div>').join('')+'</section>'+(deck.length&&pos<deck.length?btn('continue',L(29)+' · '+stepName(step)+' '+(pos+1)+' / '+deck.length,'review','pen'):'')+(review.size?btn('start0',L(16)+' · '+review.size,'review','reset'):'')+'<p class="hint" style="text-align:center">'+L(28)+(persist?'':'<br>'+L(35))+'</p><div style="text-align:center;color:#846f62;font-size:14px;font-weight:600;padding:8px 0 18px">V21</div>'
+root.innerHTML='<header><div class="brand"><span class="logo">가</span>'+L(0)+'</div>'+languageButton()+'</header><div class="hero"><h1>'+L(1)+'</h1><p>'+['6 ขั้น','6개 스텝','6 steps','全6ステップ','共6步','共6步','6 bước'][lang]+'　·　'+DB.length+' '+L(3)+'</p>'+$('rabbit').innerHTML+'</div><p class="hint">'+G(0)+'<br>'+G(1)+'</p><section class="decks">'+[1,2,3,4,5,6].map(i=>'<div class="deckWrap"><button class="deck" data-a="open'+i+'"><i>'+icon('pen')+'</i>'+stepName(i)+'<small>'+DB.filter(d=>d.k==i).length+' '+L(3)+'</small></button>'+infoBtn(i)+'</div>').join('')+'</section>'+(deck.length&&pos<deck.length?btn('continue',L(29)+' · '+stepName(step)+' '+(pos+1)+' / '+deck.length,'review','pen'):'')+(review.size?btn('start0',L(16)+' · '+review.size,'review','reset'):'')+'<p class="hint" style="text-align:center">'+L(28)+(persist?'':'<br>'+L(35))+'</p><div style="text-align:center;color:#846f62;font-size:14px;font-weight:600;padding:8px 0 18px">V22</div>'
 window.scrollTo(0,0)}
 const gText=`เลือกขั้นเพื่อเลือกไวยากรณ์ที่ต้องการฝึก|스텝을 눌러 연습할 문법을 선택하세요.|Choose a step to select grammar to practice.|ステップを押して練習する文法を選びます。|选择步骤后勾选要练习的语法。|選擇步驟後勾選要練習的文法。|Chọn bước để chọn ngữ pháp cần luyện.
 แตะ ⓘ เพื่อดูไวยากรณ์และตัวอย่าง|ⓘ를 누르면 목표 문법과 예문을 볼 수 있어요.|Tap ⓘ for grammar and examples.|ⓘ で文法と例文を確認できます。|点按 ⓘ 查看语法与例句。|點選 ⓘ 查看文法與例句。|Nhấn ⓘ để xem ngữ pháp và ví dụ.
@@ -711,10 +727,21 @@ function tile(i,placed,idx){
  let [w,base,end,opts,lock]=q.u[i],v=st.end[i]
  return '<button class="tile '+(placed?'slot ':'')+(lock?'fixed ':'')+(base.length>4?'wide':'')+'" '+(placed?'':'style="background:'+colors[idx%6]+'"')+' data-a="'+(placed?'edit':'add')+i+'" '+(lock&&!opts.length?'disabled':'')+'>'+(placed?base:'<span>'+base+'</span>')+(opts.length?'<span class="end '+(v?'':'ask')+(opts.includes('이에요')?' copula':'')+'">'+(v||'?')+'</span>':'')+'</button>'
 }
-function arrange(){hideMeanings();closePop();let scroll=$('bank')?.scrollTop||0
+function arrange(){endDrag();hideMeanings();closePop();let scroll=$('bank')?.scrollTop||0
  $('play').innerHTML='<div class="rack" id="slots">'+st.slots.map((i,k)=>i<0?'<span class="tile empty">'+(k+1)+'</span>':tile(i,true,k)).join('')+'</div>'+(q.c?'<div id="context">'+esc('Q : '+q.c)+'</div>':'<div class="space"></div>')+'<div class="rack bank" id="bank">'+st.bank.map((i,k)=>st.slots.includes(i)?'':tile(i,false,k)).join('')+'</div><div id="tries">'+[0,1,2].map(i=>'<i class="'+(i<st.tries?'spent':'')+'"></i>').join('')+'</div>'
  $('actions').innerHTML=hintButton()+'<div class="pair">'+btn('reset',L(7),'purple','reset')+btn('reveal',L(8),'green','check')+'</div><div class="result" id="msg" role="status"></div>';wireHold();fit();$('bank').scrollTop=scroll;feedback(st.flag)}
-function feedback(v){let el=$('msg');if(!el)return;el.className='result '+(v===true?'yes':v===false?'no':v?'note':'');el.innerHTML=typeof v==='boolean'?'<span class="sign">'+(v?'○':'✕')+'</span>'+L(v?9:10):esc(v||'')}
+function gradeMark(value,compact=false){
+ const kind=value===true?'correct':value===false?'wrong':'skipped'
+ const shape=value===true?'<circle cx="12" cy="12" r="8.2"/>':value===false?'<path d="M5 5 19 19M19 5 5 19"/>':'<path d="M5 12H19"/>'
+ const label=compact?'aria-hidden="true"':'role="img" aria-label="'+esc(L(value===true?9:value===false?10:33))+'"'
+ return '<span class="grade-mark '+kind+'" '+label+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true" focusable="false">'+shape+'</svg></span>'
+}
+function feedback(v){
+ const el=$('msg')
+ if(!el)return
+ el.className='result '+(v===true?'yes':v===false?'no':v?'note':'')
+ el.innerHTML=typeof v==='boolean'?gradeMark(v,true)+L(v?9:10):esc(v||'')
+}
 function closePop(){pop.hidden=true;document.querySelector('.selected')?.classList.remove('selected')}
 function choose(i){
  closePop();let el=root.querySelector('[data-a="edit'+i+'"]'),u=q.u[i]
@@ -727,66 +754,190 @@ function choose(i){
 }
 function remove(i){st.slots[st.slots.indexOf(i)]=-1;st.end[i]='';st.flag='';arrange()}
 let drag=null,ignoreTap=false
+
+// Map every output slot back to its original slot. Fixed names are excluded
+// from the moving sequence. A word from the bank consumes just one vacancy.
+function planDrop(slots,fixed,from,word,edge,index){
+ const n=slots.length, order=slots.map((_,i)=>i)
+ if(from<0 && (slots.includes(word)||word<0))return null
+ if(from>=0 && (fixed[from]||!(slots[from]>=0)))return null
+ let target=index, vacancy=-1
+ if(edge){
+  if(index<0||index>n||(!index&&fixed[0])||(index===n&&fixed[n-1]))return null
+  const free=order.filter(i=>!fixed[i])
+  const gap=free.filter(i=>i<index).length
+  let at=free.indexOf(from)
+  if(from<0){
+   at=free.findIndex((i,k)=>k>=gap&&slots[i]===-1)
+   if(at<0)for(let k=gap-1;k>=0;k--)if(slots[free[k]]===-1){at=k;break}
+   if(at<0)return null
+   vacancy=free[at]
+  }
+  const to=gap-(at<gap?1:0)
+  if(at===to&&from>=0)return null
+  const moved=free.slice()
+  moved.splice(to,0,moved.splice(at,1)[0])
+  free.forEach((i,k)=>order[i]=moved[k])
+  target=free[to]
+ }else{
+  if(index<0||index>=n||fixed[index]||index===from)return null
+  if(from<0){
+   if(slots[index]!==-1)return null
+   vacancy=index
+  }else{
+   order[from]=index;order[index]=from
+  }
+ }
+ const next=order.map(i=>i===vacancy?word:slots[i])
+ return {target,next,edge,key:next.join(',')}
+}
+
+// Use the geometry at pickup so a moving preview cannot trigger another move.
+function dropZone(boxes,x,y,from){
+ const rows=[]
+ for(let i=0;i<boxes.length;i++){
+  const b=boxes[i],last=rows[rows.length-1]
+  if(!last||b.top>=last.bottom-1)rows.push({top:b.top,bottom:b.bottom,first:i,last:i})
+  else{last.last=i;last.bottom=Math.max(last.bottom,b.bottom)}
+ }
+ if(!rows.length||y<rows[0].top-9||y>rows[rows.length-1].bottom+9)return null
+ const left=Math.min(...boxes.map(b=>b.left)),right=Math.max(...boxes.map(b=>b.right))
+ if(x<left-9||x>right+9)return null
+ for(let j=1;j<rows.length;j++){
+  if(y>rows[j-1].bottom&&y<rows[j].top)return {edge:true,index:rows[j].first}
+ }
+ const row=rows.find(r=>y<=r.bottom)||rows[rows.length-1]
+ for(let i=row.first;i<=row.last;i++){
+  const b=boxes[i]
+  if(x<b.left)return {edge:true,index:i}
+  if(x>b.right)continue
+  if(i===from)return null
+  const band=Math.min(26,b.width*.30)
+  return {edge:false,index:i,near:x<b.left+band?i:x>b.right-band?i+1:null,right:x>(b.left+b.right)/2}
+ }
+ return {edge:true,index:row.last+1}
+}
+function targetAt(d,e){
+ const z=dropZone(d.boxes,e.clientX,e.clientY,d.from)
+ if(!z)return null
+ const plan=(edge,k)=>planDrop(d.before,d.fixed,d.from,d.word,edge,k)
+ if(z.edge)return plan(true,z.index)
+ if(d.before[z.index]<0)return plan(false,z.index)
+ if(z.near!=null)return plan(true,z.near)
+ if(d.fixed[z.index])return null
+ // The middle of an occupied tile keeps the existing swap gesture.
+ if(d.from>=0)return plan(false,z.index)
+ return plan(true,z.index+(z.right?1:0))
+}
+function clearPreview(d){
+ d.preview?.remove()
+ d.preview=null;d.plan=null
+ d.rack.classList.remove('is-previewing')
+}
+function previewDrop(d,plan){
+ if(d.plan?.key===plan?.key)return
+ const animate=!!plan&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ const prev=new Map()
+ if(animate&&d.preview){
+  d.plan.next.forEach((word,k)=>{
+   if(word>=0)prev.set(word,d.preview.children[k].getBoundingClientRect())
+  })
+ }
+ clearPreview(d)
+ if(!plan)return
+ const preview=document.createElement('div')
+ preview.className='rack drag-preview'
+ preview.setAttribute('aria-hidden','true')
+ preview.inert=true
+ const origins=[]
+ plan.next.forEach((word,k)=>{
+  const original=word<0?-1:d.before.indexOf(word)
+  let copy
+  if(word<0){
+   copy=document.createElement('span');copy.className='tile empty';copy.textContent=k+1
+  }else{
+   copy=(original<0?d.source:d.nodes[original]).cloneNode(true)
+   copy.removeAttribute('data-a');copy.removeAttribute('style')
+   copy.classList.remove('lifting');copy.classList.add('slot')
+   copy.tabIndex=-1
+   if(k===plan.target)copy.classList.add('dropHere')
+   else if(animate&&original>=0&&original!==k)origins.push([copy,prev.get(word)||d.boxes[original]])
+  }
+  preview.append(copy)
+ })
+ d.plan=plan;d.preview=preview
+ d.rack.append(preview);d.rack.classList.add('is-previewing')
+ for(const [node,old] of origins){
+  if(!node.animate)continue
+  const box=node.getBoundingClientRect()
+  const dx=old.left-box.left,dy=old.top-box.top
+  node.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:140,easing:'ease-out'})
+ }
+}
 function endDrag(){
- if(!drag)return
- drag.ghost?.remove()
- drag.source.classList.remove('lifting')
- drag.over?.classList.remove('dropHere')
+ const d=drag
+ if(!d)return
  drag=null
+ clearPreview(d)
+ d.ghost?.remove()
+ d.source.classList.remove('lifting')
+ d.source.onlostpointercapture=null
+ if(d.source.hasPointerCapture?.(d.id))d.source.releasePointerCapture(d.id)
 }
 document.addEventListener('pointerdown',e=>{
+ if(drag||heldHint||!e.isPrimary||e.button!==0)return
  ignoreTap=false
- if(heldHint||!pop.hidden||!e.isPrimary||e.button!==0||drag||phase!=='quiz'||st.shown||st.passed||st.tries>=3)return
+ if(phase!=='quiz'||st.shown||st.passed||st.tries>=3||infoDialog.open)return
  const source=e.target.closest('#slots .slot:not(.fixed),#bank .tile')
  if(!source)return
- const rack=$('slots')
- drag={source,rack,word:source.parentNode===$('bank')?Number(source.dataset.a.slice(3)):null,id:e.pointerId,x:e.clientX,y:e.clientY,from:[...rack.children].indexOf(source)}
- source.setPointerCapture(e.pointerId)
- source.onlostpointercapture=()=>{if(drag?.source===source)endDrag()}
+ const rack=$('slots'),nodes=Array.from(rack.children),from=nodes.indexOf(source)
+ const word=from<0?Number(source.dataset.a.slice(3)):st.slots[from]
+ if(!q.u[word]||q.u[word][4])return
+ const d=drag={source,rack,nodes,word,from,id:e.pointerId,x:e.clientX,y:e.clientY,
+  state:st,before:st.slots.slice(),fixed:q.u.map(v=>!!v[4])}
+ try{source.setPointerCapture(e.pointerId)}catch{}
+ source.onlostpointercapture=()=>{if(drag===d)endDrag()}
 })
-function targetAt(e){
- const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('#slots .tile:not(.fixed)')
- if(drag.word!==null&&!hit?.classList.contains('empty'))return null
- return hit&&hit!==drag.source&&hit.parentNode===drag.rack?hit:null
-}
 document.addEventListener('pointermove',e=>{
  const d=drag
  if(!d||e.pointerId!==d.id)return
  if(!d.ghost){
- if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return
- closePop();ignoreTap=true
- const b=d.source.getBoundingClientRect()
- d.ghost=d.source.cloneNode(true)
- d.ghost.removeAttribute('data-a')
- d.ghost.setAttribute('aria-hidden','true')
- d.ghost.classList.add('floatingWord')
- Object.assign(d.ghost.style,{width:b.width+'px',height:b.height+'px',fontSize:getComputedStyle(d.source).fontSize})
- document.body.append(d.ghost)
- d.source.classList.add('lifting')
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return
+  closePop();ignoreTap=true
+  d.boxes=d.nodes.map(n=>n.getBoundingClientRect())
+  const b=d.source.getBoundingClientRect()
+  d.ghost=d.source.cloneNode(true)
+  d.ghost.removeAttribute('data-a')
+  d.ghost.setAttribute('aria-hidden','true')
+  d.ghost.tabIndex=-1
+  d.ghost.classList.add('floatingWord')
+  Object.assign(d.ghost.style,{width:b.width+'px',height:b.height+'px',fontSize:getComputedStyle(d.source).fontSize})
+  document.body.append(d.ghost)
+  d.source.classList.add('lifting')
  }
- d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px'
- const hit=targetAt(e)
- if(hit!==d.over){d.over?.classList.remove('dropHere');d.over=hit;hit?.classList.add('dropHere')}
+ const w=d.ghost.offsetWidth||0
+ d.ghost.style.left=Math.max(w/2,Math.min(innerWidth-w/2,e.clientX))+'px'
+ d.ghost.style.top=e.clientY+'px'
+ previewDrop(d,targetAt(d,e))
 })
 document.addEventListener('pointerup',e=>{
  const d=drag
  if(!d||e.pointerId!==d.id)return
- const hit=d.ghost&&targetAt(e)
+ const plan=d.ghost&&targetAt(d,e)
  endDrag()
- if(!hit||st.shown||st.passed||st.tries>=3)return
- const a=d.from,b=[...d.rack.children].indexOf(hit),s=st.slots
- if(d.word!==null){if(s[b]===-1)edit('add',d.word,b);return}
- ;[s[a],s[b]]=[s[b],s[a]]
- st.flag='';arrange();checkOrder()
+ if(!plan||d.state!==st||st.shown||st.passed||st.tries>=3)return
+ st.slots=plan.next
+ st.flag='';arrange()
+ if(d.from<0&&q.u[d.word][3].length&&!st.end[d.word])return choose(d.word)
+ checkOrder()
 })
 document.addEventListener('click',e=>{
- if(heldHint){e.preventDefault();e.stopImmediatePropagation();return}
+ if(heldHint||drag?.ghost){e.preventDefault();e.stopImmediatePropagation();return}
  if(ignoreTap&&e.detail){e.preventDefault();e.stopImmediatePropagation();ignoreTap=false}
 },true)
-document.addEventListener('pointercancel',endDrag)
-window.addEventListener('blur',endDrag)
-window.addEventListener('resize',endDrag)
-
+document.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)endDrag()})
+for(const event of ['blur','resize','pagehide','scroll'])window.addEventListener(event,endDrag)
+document.addEventListener('visibilitychange',endDrag)
 function edit(a,i,target){
  if(st.shown||st.passed||st.tries>=3)return
  if(a==='edit')return choose(i)
@@ -942,7 +1093,7 @@ function results(){
  const src=scoreArt[(stage-1)*2+(still?0:1)]
 
  halt();phase='result';root.id='root'
- root.innerHTML='<header>'+btn('home',L(19),'nav','home')+'<h2>'+L(17)+'</h2>'+btn('back',L(20),'nav','back')+'</header><section class="scoreBanner" data-stage="'+stage+'"><img alt="" id="resultMotion" width="638" height="236" src="'+src+'"><div><strong>'+L(32)+' '+count+' / '+total+'</strong><b id="roundCount" aria-live="polite"></b></div></section><div class="pair">'+btn('again',L(18),'green','reset')+btn('home',L(19),'purple','home')+'</div><button id="reviewAll" class="review" data-a="start0">'+icon('reset')+'<span id="reviewLabel" aria-live="polite"></span></button><div class="list">'+deck.map((x,i)=>'<div class="entry"><em class="'+(states[i].passed?'':'bad')+'">'+(states[i].passed?'○':states[i].tries?'✕':'—')+'</em><b lang="ko">'+esc(states[i].alt||x.ko)+'<br><small lang="'+locales[promptLang]+'">'+esc(x.q[promptLang])+'</small></b>'+bookmarkButton(x,i)+btn('audio'+i,L(11),'hear','sound')+'</div>').join('')+'</div><div id="msg" class="result"></div>';syncReviewCounts();window.scrollTo(0,0)
+ root.innerHTML='<header>'+btn('home',L(19),'nav','home')+'<h2>'+L(17)+'</h2>'+btn('back',L(20),'nav','back')+'</header><section class="scoreBanner" data-stage="'+stage+'"><img alt="" id="resultMotion" width="638" height="236" src="'+src+'"><div><strong>'+L(32)+' '+count+' / '+total+'</strong><b id="roundCount" aria-live="polite"></b></div></section><div class="pair">'+btn('again',L(18),'green','reset')+btn('home',L(19),'purple','home')+'</div><button id="reviewAll" class="review" data-a="start0">'+icon('reset')+'<span id="reviewLabel" aria-live="polite"></span></button><div class="list">'+deck.map((x,i)=>'<div class="entry">'+gradeMark(states[i].passed?true:states[i].tries?false:null)+'<b lang="ko">'+esc(states[i].alt||x.ko)+'<br><small lang="'+locales[promptLang]+'">'+esc(x.q[promptLang])+'</small></b>'+bookmarkButton(x,i)+btn('audio'+i,L(11),'hear','sound')+'</div>').join('')+'</div><div id="msg" class="result"></div>';syncReviewCounts();window.scrollTo(0,0)
 }
 function back(){
  if(infoDialog.open)return infoDialog.close()
@@ -1140,7 +1291,7 @@ function speak(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-a]')
  if(heldHint)return
- if(!pop.hidden&&!pop.contains(e.target)&&b?.dataset.a!=='settings'){
+ if(!pop.hidden&&!pop.contains(e.target)&&!['settings','reset'].includes(b?.dataset.a)){
   closePop()
   return
  }
@@ -1166,13 +1317,19 @@ document.addEventListener('click',e=>{
  else if(a==='later')toggleHere()
  else if(a==='next')nextQuestion()
  else if(a==='reveal')reveal()
- else if(a==='reset'&&!st.passed&&st.tries<3){let t=st.tries,bank=st.bank;states[pos]=st=makeState(q);st.tries=t;st.bank=bank;arrange()}
+ else if(a==='reset'&&!st.passed&&st.tries<3){
+  endDrag()
+  const {bank,tries,rev}=st
+  states[pos]=st={...makeState(q),bank,tries,rev}
+  arrange()
+  $('bank').scrollTop=0
+ }
  else {let m=a.match(/^(edit|add|opt)(\d+)/);if(m)edit(m[1]==='opt'?a:m[1],+m[2])}
 })
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();stopAudio()}})
 window.addEventListener('pagehide',()=>{stopMic();stopAudio()})
 window.addEventListener('resize',()=>{fit();const tile=root.querySelector('.selected');if(tile&&!pop.hidden)choose(Number(tile.dataset.a.slice(4)))})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')back()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(drag)endDrag();else back()}})
 home()
 
 
