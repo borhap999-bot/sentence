@@ -1,4 +1,4 @@
-<!doctype html><html lang="th" translate="no" class="notranslate"><meta charset="utf-8"><meta name="app-version" content="v38"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>한국어 공부 · 문장 만들기</title>
+<!doctype html><html lang="th" translate="no" class="notranslate"><meta charset="utf-8"><meta name="app-version" content="v39"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>한국어 공부 · 문장 만들기</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#fff9ef;color:#442c28;font:16px system-ui,"Noto Sans Thai",sans-serif;overscroll-behavior:none}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;touch-action:manipulation}button{border:0;background:white;font-weight:750;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 7px;line-height:1.22;min-width:0;transition:transform .09s}button:active{transform:scale(.97)}button:disabled{cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #8b74e4}svg{height:1.3em;width:1.3em;flex:none}h1,h2,p{margin:0}main{max-width:540px;margin:auto;padding:max(10px,env(safe-area-inset-top)) clamp(12px,5vw,22px) max(12px,env(safe-area-inset-bottom));--a:#b74429;--b:#805f54;--action-height:clamp(42px,6.3svh,53px);--act:var(--action-height)}.row,header,.title,.brand,.pair,.bar{display:flex;align-items:center;gap:8px}header,.title,.bar{justify-content:space-between}.brand{font-weight:850;font-size:clamp(13px,4vw,18px)}.logo{background:var(--a);color:white;border-radius:12px 12px 12px 3px;padding:4px 9px;font-size:22px}select{background:white;border:1px solid #decec3;max-width:39vw;padding:8px;border-radius:24px;font-size:14px;font-weight:700}.hero{position:relative;background:#ffe6c0;border-radius:23px;padding:15px;margin:18px 0 12px;min-height:98px;display:flex;justify-content:center;flex-direction:column;overflow:hidden}.hero h1{font-size:clamp(18px,5.4vw,25px);max-width:71%;line-height:1.24}.hero p{font-weight:700;color:var(--a);font-size:14px;margin-top:8px;max-width:72%}.rabbit{position:absolute;right:4%;bottom:0;width:24%;height:auto}.hint{font-size:14px;color:var(--b);margin:12px 1px}.decks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 9px}.deck{background:#deebff;color:#285cbb;min-height:144px;flex-direction:column;font-size:clamp(16px,4.5vw,20px);border-radius:21px;box-shadow:inset 0 -3px #00000008;gap:9px}.deck:nth-child(n+4){background:#eee5ff;color:#7541b9}.deck i{display:grid;place-items:center;width:46px;height:46px;background:#ffffffad;border-radius:50%;font-size:23px}small{font-size:13px;font-weight:550;color:#67524a}.review{width:100%;background:#ffebd9;color:var(--a);min-height:46px;margin-top:16px}.minor{color:var(--b);margin:12px auto;font-size:13px;background:transparent;min-height:32px}
 #game{display:flex;flex-direction:column;height:min(var(--vh,100svh),940px);gap:clamp(4px,1vh,10px)}.nav{height:clamp(36px,6svh,48px);aspect-ratio:1;border-radius:13px;font-size:19px;box-shadow:0 2px 7px #66330109}.title{display:grid;grid-template-columns:auto 1fr auto}.mode{color:var(--a);font-size:clamp(14px,4vw,19px);font-weight:800;justify-content:center;line-height:1.15}.bar{font-size:18px;font-weight:800;margin-top:3px}.bar b{font-size:15px;color:var(--b)}.track{margin-top:5px;background:#ffe9d4;border-radius:20px;height:7px}.track div{height:100%;background:var(--a);border-radius:20px}
@@ -117,7 +117,7 @@ input:indeterminate+.box::after{content:"";width:12px;height:2px;background:whit
 .count{margin:3px 1px 10px;gap:6px;flex-wrap:wrap}
 .start:disabled{background:#dbd6cd;color:#645954}
 #grammarInfo{width:min(92vw,440px);padding:18px;border:0;border-radius:24px;background:#fffaf3;color:#442c28;max-height:88vh;max-height:88dvh;box-shadow:0 8px 30px #4e2a201c}
-#gShade:not([hidden]){position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#38241e66}#grammarInfo{display:flex;flex-direction:column}
+#gShade:not([hidden]){position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;display:grid;place-items:center;background:#38241e66}#grammarInfo{display:flex;flex-direction:column}
 #grammarInfo::backdrop{background:#38241e66}
 body:has(dialog[open]){overflow:hidden}
 .top button{background:none;width:38px;height:38px;font-size:20px}
@@ -383,7 +383,7 @@ html:lang(ko) #limitWheel{font-size:calc(1em / var(--counter-scale))}
 #reviewPage .hero p{font-size:clamp(15px,4.35vw,19px);font-weight:800;color:#bc480e;margin-top:7px}
 @media(min-height:531px){#reviewPage .hero:lang(th) h1,#reviewPage .hero:lang(vi) h1{font-size:clamp(16px,4.8vw,22px)}}
 #reviewPage .rabbit{right:3%;width:30%;max-height:92%;max-width:121px}
-#reviewTools{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:clamp(6px,1.25vh,12px) 0}
+#reviewTools{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #reviewPage label{position:relative;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #reviewPage input[type=checkbox]{position:absolute;margin:0;opacity:0;pointer-events:none;left:0;top:50%;width:1px;height:1px;padding:0}
 #reviewPage label.row{min-height:44px;padding-left:3px;gap:0;font-size:clamp(15px,4.35vw,18px);font-weight:800}
@@ -391,15 +391,60 @@ html:lang(ko) #limitWheel{font-size:calc(1em / var(--counter-scale))}
 #reviewPage input:checked+.box{border-color:var(--check);background:var(--check);color:white}
 #reviewPage input:focus-visible+.box{outline:3px solid #8b74e4;outline-offset:2px}
 #reviewPage input:disabled+.box{opacity:.45}
-.reviewFilter{position:relative;display:flex;align-items:center;min-width:0}
-#reviewStep{
- -webkit-appearance:none;appearance:none;background:#fff;color:inherit;cursor:pointer;
- border:1px solid #ae9f98;border-radius:24px;
- font-size:clamp(15px,4.1vw,17px);font-weight:750;line-height:1.25;
- width:auto;max-width:50vw;min-width:clamp(115px,33vw,154px);min-height:39px;
- padding:6px 33px 6px 12px;text-align:center;text-align-last:center;
+/* Seven equal columns. Counts always describe bookmarks, independent of the checkboxes. */
+#reviewTabs{
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:clamp(3px,.9vw,5px);margin:clamp(10px,1.5vh,15px) 0 0;
 }
-.reviewFilter svg{position:absolute;right:10px;pointer-events:none;width:19px;height:19px}
+#reviewTabs button{
+ padding:6px 0;gap:0;min-height:clamp(49px,6.2vh,58px);border-radius:clamp(10px,3vw,13px);
+ font-size:clamp(11px,3.22vw,15px);font-weight:800;line-height:1.27;letter-spacing:-.025em;
+}
+#reviewTabs small{font-size:clamp(11px,3.18vw,14px);margin-top:4px;font-weight:650;line-height:1.23}
+#reviewTabs button[aria-pressed=true]{background:#7d3bbb;border-color:#7d3bbb;color:white}
+#reviewTabs button:lang(vi),#reviewTabs button:lang(en),#reviewTabs button:lang(ja){font-size:clamp(10px,2.92vw,14px)}
+#reviewTabs button:lang(th){font-size:clamp(11px,3.1vw,14px)}
+#reviewTabs button:focus-visible{outline-offset:-3px}
+#reviewTools label{flex:none}
+#clearSaved{
+ display:flex;align-items:center;justify-content:center;gap:0;min-height:clamp(41px,5.4vh,47px);
+ color:#a93c08;background:#ffe3ca;padding:7px clamp(10px,3.65vw,18px);border-radius:clamp(11px,3.4vw,14px);
+ font-size:clamp(14px,4.1vw,18px);font-weight:800;letter-spacing:-.017em;
+ line-height:1.22;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;
+}
+.clearGlyph{height:1.47em;width:1.34em;color:#f17000;flex:none;margin-right:.47em}
+#clearSaved:active:not(:disabled){background:#ffd4ae}
+#clearSaved:disabled{opacity:.5;transform:none}
+#clearSaved:lang(en),#clearSaved:lang(vi),#clearSaved:lang(ja),#clearSaved:lang(th){font-size:clamp(13px,3.65vw,16px);padding-inline:clamp(7px,2.4vw,14px)}
+#grammarInfo[data-panel="clearBookmarks"]{
+ width:min(90vw,372px);padding:22px 18px 18px;overflow:auto;overscroll-behavior:contain;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Noto Sans Thai",sans-serif;
+}
+#clearTitle{display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5vw,21px);font-weight:850;line-height:1.35}
+#clearTitle .clearGlyph{width:1.23em;height:1.35em}
+#clearPrompt{font-size:16px;line-height:1.55;font-weight:600;color:#614a40;text-align:center;margin:14px 0 20px;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+#clearActions{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#clearActions button{border-radius:14px;min-height:46px;font-size:16px;font-weight:750;line-height:1.3;padding:8px 5px}
+#clearActions .cancelClear{background:#eee7df;color:#4b372d}
+#clearActions .confirmClear{background:#bd4707;color:#fff}
+#reviewPage #reviewTools{margin:clamp(9px,1.65vh,16px) 0}
+@media(max-width:360px){
+ #clearSaved{padding-inline:10px}
+ #reviewTools #clearSaved:is(:lang(en),:lang(vi),:lang(ja),:lang(th)){padding-inline:7px;font-size:12.5px}
+ #reviewPage #reviewTools label{font-size:14px}
+ #reviewTools .clearGlyph{margin-right:5px}
+}
+@media(max-width:335px){
+ #reviewTabs button:lang(vi),#reviewTabs button:lang(ja){letter-spacing:-.055em}
+ #reviewPage #reviewTools label{font-size:13px}
+}
+@media(max-height:730px){
+ #reviewTabs{margin-top:7px}
+ #reviewTabs button{min-height:45px;padding:4px 0}
+ #reviewTabs small{margin-top:3px}
+ #reviewPage #reviewTools{margin:4px 0}
+ #clearSaved{min-height:38px}
+}
 #reviewPane{flex:1 1 0;min-height:0;position:relative}
 #reviewCards{
  height:100%;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
@@ -454,23 +499,32 @@ html:lang(ko) #limitWheel{font-size:calc(1em / var(--counter-scale))}
  #reviewPage{padding-top:max(9px,env(safe-area-inset-top));padding-bottom:max(9px,env(safe-area-inset-bottom))}
  #reviewPage .hero{padding-block:8px;min-height:clamp(67px,11.5vh,84px);margin-top:8px}
  #reviewPage .hero p{margin-top:4px}
- #reviewTools{margin:4px 0}
  #reviewCards .entry{min-height:60px;margin-bottom:6px}
  #reviewCards .reviewChoice{padding-block:7px}
  #reviewFoot #limitPicker{padding-block:7px;margin-bottom:8px}
 }
 @media(max-height:530px){
- #reviewPage{padding-block:5px}
- #reviewHead{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px 14px;padding-bottom:5px}
+ #reviewPage{padding-block:5px;max-width:880px}
+ #reviewHead{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5px 12px;padding-bottom:5px}
  #reviewHead header{grid-column:1/-1}
- #reviewPage .hero{min-height:0;padding:4px 10px;margin:0;border-radius:12px}
+ #reviewPage .hero{grid-row:2;grid-column:1;min-height:0;padding:4px 10px;margin:0;border-radius:12px}
  #reviewPage .hero h1,#reviewPage .hero p{font-size:13px;max-width:none;margin:0}
  #reviewPage .rabbit{display:none}
- #reviewTools{flex-wrap:wrap;gap:3px;margin:0}
+ #reviewTabs{grid-column:1/-1;grid-row:3;margin:0}
+ #reviewTabs button{min-height:40px;padding:3px 0;font-size:13px}
+ #reviewTabs small{margin-top:1px;font-size:12px}
+ #reviewPage #reviewTools{grid-row:2;grid-column:2;gap:3px;min-height:36px;margin:0}
  #reviewPage #reviewTools label{font-size:13px;min-height:35px}
- #reviewStep{font-size:14px;min-height:34px;min-width:90px;padding:4px 24px 4px 7px}
- .reviewFilter svg{right:5px;width:16px}
+ #reviewPage #reviewTools .box{margin-right:6px;width:20px;height:20px}
+ #reviewTools #clearSaved{font-size:13px;min-height:35px;padding:5px 8px}
+ #reviewTools .clearGlyph{margin-right:4px}
  #reviewFoot #limitPicker{padding-block:4px;margin-bottom:4px}
+}
+@media(max-height:530px) and (max-width:559px){
+ #reviewHead{grid-template-columns:1fr}
+ #reviewPage .hero{display:flex;flex-direction:row;align-items:center;justify-content:space-around}
+ #reviewTabs button{font-size:clamp(10px,3vw,13px)}
+ #reviewPage #reviewTools{grid-column:1/-1;grid-row:4}
 }
 @media(max-height:380px) and (min-width:480px){
  #reviewPage{max-width:880px}
@@ -480,7 +534,7 @@ html:lang(ko) #limitWheel{font-size:calc(1em / var(--counter-scale))}
  #reviewFoot .reviewMenu{flex:1;min-width:0;margin-left:9px}
  #reviewFoot .reviewMenu button{font-size:13px}
 }
-@media(max-height:270px),(max-height:390px) and (max-width:479px){
+@media(max-height:280px),(max-height:390px) and (max-width:559px){
  #reviewPage{height:auto;overflow:visible}
  #reviewPane{height:56vh;flex:none}
 }
@@ -970,7 +1024,11 @@ const infoDialog=document.createElement('div')
 infoDialog.setAttribute('role','dialog');infoDialog.setAttribute('aria-modal','true')
 let previousFocus
 infoDialog.showModal=()=>{previousFocus=document.activeElement;root.inert=true;shade.hidden=false;infoDialog.open=true;document.body.style.overflow='hidden';infoDialog.querySelector('button').focus({preventScroll:true})}
-infoDialog.close=()=>{dismissVisit('dialog');infoDialog.open=false;root.inert=false;shade.hidden=true;document.body.style.overflow='';infoDialog.innerHTML='';previousFocus?.focus({preventScroll:true})}
+infoDialog.close=()=>{
+ dismissVisit('dialog')
+ if(reviewDraft)reviewDraft.pendingClear=null
+ infoDialog.removeAttribute('aria-describedby')
+ infoDialog.open=false;root.inert=false;shade.hidden=true;document.body.style.overflow='';infoDialog.innerHTML='';previousFocus?.focus({preventScroll:true})}
 infoDialog.id='grammarInfo';infoDialog.setAttribute('aria-labelledby','gHeading')
 shade.append(infoDialog);document.body.append(shade)
 let picking=0,activeGroups=[],picks={}
@@ -1985,7 +2043,14 @@ const reviewText={
  title:['ทบทวนประโยค','문장 복습','Sentence review','文の復習','句子复习','句子複習','Ôn tập câu'],
  saved:['บันทึกไว้ # ประโยค','저장한 문장 #개','Saved sentences · #','保存した文 #件','已收藏 # 句','已收藏 # 句','Đã lưu # câu'],
  chosen:['เลือกแล้ว # ประโยค','선택한 문장 #개','Selected · #','選択した文 #件','已选 # 句','已選 # 句','Đã chọn # câu'],
- all:['ทุกขั้น','전체 스텝','All steps','全ステップ','全部步骤','全部步驟','Tất cả các bước'],
+ all:['ทั้งหมด','전체','All','すべて','全部','全部','Tất cả'],
+ quantity:['#','#개','#','#件','#句','#句','#'],
+ clear:['ลบบุ๊กมาร์กทั้งหมด','북마크 전체 해제','Clear all bookmarks','ブックマークを全解除','取消全部收藏','取消全部收藏','Xóa tất cả dấu trang'],
+ clearAllPrompt:['ต้องการลบบุ๊กมาร์กทั้ง # รายการออกจากทุกขั้นหรือไม่','모든 스텝에 저장한 북마크 #개를 해제할까요?','Remove all bookmarks across all steps? (#)','全ステップのブックマーク #件をすべて解除しますか？','要取消所有步骤的全部 # 个收藏吗？','要取消所有步驟的全部 # 個收藏嗎？','Xóa toàn bộ dấu trang trong tất cả các bước (#)?'],
+ clearStepPrompt:['ต้องการลบบุ๊กมาร์กทั้ง # รายการเฉพาะใน @ หรือไม่','@의 북마크 #개를 모두 해제할까요? 다른 스텝의 북마크는 유지됩니다.','Remove all bookmarks in @ only? (#)','@のブックマーク #件だけをすべて解除しますか？','要取消@的全部 # 个收藏吗？其他步骤不受影响。','要取消@的全部 # 個收藏嗎？其他步驟不受影響。','Chỉ xóa tất cả dấu trang trong @ (#)?'],
+ cancel:['ยกเลิก','취소','Cancel','キャンセル','取消','取消','Hủy'],
+ confirm:['ลบ','해제하기','Remove','解除する','确认移除','確認移除','Xóa'],
+ cleared:['ลบบุ๊กมาร์กแล้ว # รายการ','북마크 #개를 해제했습니다.','Bookmarks removed · #','ブックマーク #件を解除しました。','已取消 # 个收藏。','已取消 # 個收藏。','Đã xóa # dấu trang.'],
  empty:['ยังไม่มีประโยคที่บันทึกไว้ แตะที่คั่นหนังสือเพื่อเก็บประโยคไว้ทบทวน','아직 저장한 문장이 없습니다. 학습 결과에서 북마크를 눌러 문장을 저장하세요.','No saved sentences yet. Tap a bookmark on the results screen to save a sentence.','保存した文はまだありません。学習結果でブックマークを押すと保存できます。','还没有收藏的句子。在练习结果中点击书签即可收藏。','還沒有收藏的句子。在練習結果中點選書籤即可收藏。','Bạn chưa lưu câu nào. Nhấn dấu trang ở phần kết quả để lưu câu.'],
  noStep:['ยังไม่มีประโยคที่บันทึกไว้ในขั้นนี้','이 스텝에는 저장한 문장이 없습니다.','No saved sentences in this step.','このステップには保存した文がありません。','此步骤中没有收藏的句子。','此步驟中沒有收藏的句子。','Chưa có câu nào được lưu ở bước này.'],
  removed:['นำประโยคออกแล้ว','복습 목록에서 뺐습니다.','Removed from review.','復習リストから外しました。','已移出复习列表。','已移出複習清單。','Đã xóa khỏi danh sách ôn tập.'],
@@ -2002,6 +2067,37 @@ function savedCards(filter){
 function reviewRange(size){
  return {min:size?1:0,max:Math.min(maxQuestions,size)}
 }
+const clearGlyph='<svg class="clearGlyph" viewBox="0 0 24 26" aria-hidden="true"><path fill="currentColor" d="M3.2 4A3 3 0 0 1 6.2 1h11.6a3 3 0 0 1 3 3v19.3q0 2.4-2 1.1L12 20l-6.8 4.4q-2 1.3-2-1.1Z"/><path d="M7.7 11.2h8.6" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.2"/></svg>'
+function reviewTabs(){
+ const buttons=[0,...stepIds].map(k=>{
+  const label=k===0?reviewTextFor('all'):lang===3?'第'+k+'段階':stepName(k)
+  return '<button type="button" data-step="'+k+'" aria-controls="reviewCards"><span>'+label+'</span><small></small></button>'
+ }).join('')
+ return '<div class="stepTabs" id="reviewTabs" role="group" aria-label="'+L(2)+'">'+buttons+'</div>'
+}
+function refreshReviewTabs(){
+ const totals=new Map([[0,review.size]])
+ for(const id of review){
+  const k=cardsById.get(id).k
+  totals.set(k,(totals.get(k)||0)+1)
+ }
+ for(const b of $('reviewTabs').children){
+  const k=Number(b.dataset.step),n=totals.get(k)||0
+  b.setAttribute('aria-pressed',String(k===reviewDraft.filter))
+  b.setAttribute('aria-label',b.firstElementChild.textContent+' · '+reviewTextFor('saved',n))
+  b.lastElementChild.textContent=reviewTextFor('quantity',n)
+ }
+ $('clearSaved').disabled=!reviewDraft.visible.length
+}
+function filterReview(e){
+ const tab=e.target.closest('button[data-step]')
+ if(!tab||phase!=='review'||infoDialog.open)return
+ const next=Number(tab.dataset.step)
+ if(next===reviewDraft.filter||(next!==0&&!stepIds.includes(next)))return
+ stopAudio()
+ reviewDraft.filter=next
+ renderSavedCards(0)
+}
 function reviewPage(saved){
  if(!restoring)remember('review')
  halt()
@@ -2015,24 +2111,16 @@ function reviewPage(saved){
   visible:[],removed:null
  }
  const rabbit=$('rabbit').innerHTML.replace('M44 58v3m36-3v3','M38 60q6-8 12 0m24 0q6-8 12 0')
- const options=[0,...stepIds].map(k=>'<option value="'+k+'">'+(k?stepName(k):reviewTextFor('all'))+'</option>').join('')
  root.innerHTML='<div id="reviewHead">'+
   '<header>'+btn('home',L(19),'nav','home')+'<h2>'+reviewTextFor('title')+'</h2>'+btn('back',L(20),'nav','back')+'</header>'+
   '<div class="hero"><h1 id="savedCount"></h1><p id="checkedCount" aria-live="polite"></p>'+rabbit+'</div>'+
+  reviewTabs()+
   '<div id="reviewTools"><label class="row"><input type="checkbox" id="checkVisible"><span class="box">'+icon('check')+'</span>'+G(6)+'</label>'+
-   '<div class="reviewFilter"><select id="reviewStep" aria-label="'+L(2)+'">'+options+'</select>'+
-    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></div></div></div>'+
+   '<button type="button" id="clearSaved" data-a="askClear" aria-haspopup="dialog">'+clearGlyph+'<span>'+reviewTextFor('clear')+'</span></button></div></div>'+
   '<div id="reviewPane"><div id="reviewCards" role="region" aria-label="'+reviewTextFor('title')+'" tabindex="0"></div>'+
    '<div role="status" id="reviewNotice" hidden></div></div>'+
   '<div id="reviewFoot">'+countControlMarkup()+reviewButtons()+'</div>'
- $('reviewStep').value=String(filter)
- $('reviewStep').onchange=e=>{
-  const next=Number(e.target.value)
-  if(next!==0&&!stepIds.includes(next))return
-  stopAudio();hideReviewNotice()
-  reviewDraft.filter=next
-  renderSavedCards(0)
- }
+ $('reviewTabs').onclick=filterReview
  $('checkVisible').onchange=e=>{
   const on=e.target.checked
   for(const x of reviewDraft.visible){
@@ -2067,6 +2155,7 @@ function savedRow(x){
   btn('playSaved'+x.id,L(11)+' · '+x.ko,'hear','sound')+'</div>'
 }
 function updateReviewRange(size){
+ refreshReviewTabs()
  limitControl.sync(reviewRange(size))
  $('limitWheel').setAttribute('aria-disabled',String(size<2))
 }
@@ -2101,36 +2190,71 @@ function reviewNotice(text,undo=false){
  el.textContent=text
  if(undo)el.insertAdjacentHTML('beforeend',btn('undoReview',reviewTextFor('undo')))
  el.hidden=false
- reviewNoticeTimer=setTimeout(hideReviewNotice,5500)
+ reviewNoticeTimer=setTimeout(hideReviewNotice,undo&&reviewDraft.removed?.ids.size>1?9000:5500)
 }
-function removeSaved(id){
- if(phase!=='review'||!review.has(id))return
- const d=reviewDraft,el=$('pickSaved'+id)
- if(!el)return
+// Only the confirmed tab is affected. No storage writes occur while asking.
+function askToClearBookmarks(){
+ if(phase!=='review'||infoDialog.open||!reviewDraft.visible.length)return
+ limitControl.stop()
+ stopAudio()
+ const {filter,visible}=reviewDraft
+ remember('dialog')
+ reviewDraft.pendingClear={filter,ids:visible.map(x=>x.id)}
+ const message=reviewTextFor(filter?'clearStepPrompt':'clearAllPrompt',visible.length).replace('@',stepName(filter))
+ infoDialog.dataset.panel='clearBookmarks'
+ infoDialog.setAttribute('aria-describedby','clearPrompt')
+ infoDialog.innerHTML='<div id="clearTitle">'+clearGlyph+'<span id="gHeading">'+reviewTextFor('clear')+'</span></div>'+
+  '<p id="clearPrompt">'+esc(message)+'</p><div id="clearActions">'+
+  btn('dismiss',reviewTextFor('cancel'),'cancelClear')+btn('confirmClear',reviewTextFor('confirm'),'confirmClear')+'</div>'
+ infoDialog.showModal()
+}
+function confirmClearBookmarks(){
+ if(phase!=='review'||!infoDialog.open||infoDialog.dataset.panel!=='clearBookmarks')return
+ const pending=reviewDraft.pendingClear
+ infoDialog.close()
+ if(!pending||pending.filter!==reviewDraft.filter)return
+ removeBookmarks(pending.ids,true)
+}
+function updateBookmarkedStates(affected,on){
+ deck.forEach((card,i)=>{
+  if(states[i]&&affected.has(card.id))states[i].rev=on
+ })
+}
+function removeBookmarks(ids,bulk){
+ if(phase!=='review'||infoDialog.open)return
+ const d=reviewDraft
+ const removed=new Set(ids.filter(id=>review.has(id)&&(!d.filter||cardsById.get(id).k===d.filter)))
+ if(!removed.size)return
  const top=$('reviewCards').scrollTop
  stopAudio()
- d.removed={id,order:[...review],checked:d.checked.has(id),top}
- d.checked.delete(id)
- setReview(cardsById.get(id),states[deck.findIndex(x=>x.id===id)],false)
- // Avoid recreating all other cards or jumping to the beginning on a removal.
- const row=el.closest('.entry')
- row.remove()
- d.visible=d.visible.filter(x=>x.id!==id)
- if(d.visible.length){
+ // Keep the original order, checked items and position for one-step undo.
+ d.removed={ids:removed,order:[...review],checked:[...removed].filter(id=>d.checked.has(id)),top,filter:d.filter}
+ for(const id of removed){
+  review.delete(id)
+  d.checked.delete(id)
+ }
+ updateBookmarkedStates(removed,false)
+ save()
+ if(!bulk&&d.visible.length>1){
+  // Keep the other controls and the position in a long list intact.
+  const id=ids[0]
+  $('pickSaved'+id).closest('.entry').remove()
+  d.visible=d.visible.filter(x=>x.id!==id)
   updateReviewRange(d.visible.length)
   syncReviewPage()
  }else renderSavedCards(0)
- reviewNotice(persist?reviewTextFor('removed'):L(35),true)
+ reviewNotice(persist?reviewTextFor(bulk?'cleared':'removed',removed.size):L(35),true)
 }
 function undoReviewRemoval(){
- if(phase!=='review'||!reviewDraft.removed)return
- const {id,order,checked,top}=reviewDraft.removed
- // Reinsert in its former position instead of moving the row to the top.
+ if(phase!=='review'||infoDialog.open||!reviewDraft.removed)return
+ const {order,checked,ids,top,filter}=reviewDraft.removed
  review=new Set(order)
- setReview(cardsById.get(id),states[deck.findIndex(x=>x.id===id)],true)
- if(checked)reviewDraft.checked.add(id)
+ updateBookmarkedStates(ids,true)
+ for(const id of checked)reviewDraft.checked.add(id)
+ save()
  hideReviewNotice()
- renderSavedCards(top)
+ renderSavedCards(filter===reviewDraft.filter?top:$('reviewCards').scrollTop)
+ if(!persist)reviewNotice(L(35))
 }
 function listenSaved(id,button){
  if(phase!=='review'||!review.has(id))return
@@ -2258,7 +2382,8 @@ function restoreVisit(view){
      $('menuChoice').value=view.form[0]
      $('promptChoice').value=view.form[1]
     }
-   }else grammarInfo(Number(view.dialog))
+   }else if(view.dialog==='clearBookmarks')askToClearBookmarks()
+   else grammarInfo(Number(view.dialog))
    const box=infoDialog.querySelector('.gScroll,.langForm')
    if(box)box.scrollTop=view.dialogTop
   }
@@ -2692,7 +2817,9 @@ document.addEventListener('click',e=>{
  else if(a==='reviewPage'||(a==='reviewAll'&&phase==='result'))reviewPage()
  else if(a==='reviewAll'||(a==='reviewSelected'&&phase==='review'))studySaved(a==='reviewSelected')
  else if(a==='undoReview')undoReviewRemoval()
- else if(a.startsWith('unbookmark'))removeSaved(Number(a.slice(10)))
+ else if(a==='askClear')askToClearBookmarks()
+ else if(a==='confirmClear')confirmClearBookmarks()
+ else if(a.startsWith('unbookmark'))removeBookmarks([Number(a.slice(10))],false)
  else if(a.startsWith('playSaved'))listenSaved(Number(a.slice(9)),b)
  else if(a==='continue'){remember('continue');enter()}
  else if(a==='again'&&activeReviewPlan)beginReview(activeReviewPlan)
@@ -2720,6 +2847,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)silencePage
 window.addEventListener('pagehide',silencePage)
 window.addEventListener('resize',()=>{fit();const tile=root.querySelector('.selected');if(tile&&!pop.hidden)choose(Number(tile.dataset.a.slice(4)))})
 document.addEventListener('keydown',e=>{
+ if(e.key==='Tab'&&infoDialog.open&&infoDialog.dataset.panel==='clearBookmarks'){
+  const buttons=infoDialog.querySelectorAll('button')
+  e.preventDefault()
+  buttons[document.activeElement===buttons[0]?1:0].focus()
+  return
+ }
  if(!visit||e.repeat||e.isComposing||e.defaultPrevented)return
  if(e.key==='Escape'||((e.key==='BrowserBack'||e.key==='GoBack')&&e.cancelable)){
   e.preventDefault();back()
@@ -2744,7 +2877,7 @@ function openFull(){
 }
 window.addEventListener('click',e=>{
  const action=e.target.closest?.('button')?.dataset.a
- if(e.isTrusted&&!infoDialog.open&&!['applyLang','dismiss','back'].includes(action)&&!e.target.closest('#limitValue,#reviewStep'))openFull()
+ if(e.isTrusted&&!infoDialog.open&&!['applyLang','dismiss','confirmClear','back'].includes(action)&&!e.target.closest('#limitValue,#reviewTabs'))openFull()
 })
 for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{
  fullPending=false
