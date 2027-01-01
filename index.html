@@ -1,4 +1,4 @@
-<!doctype html><html lang="th" translate="no" class="notranslate"><meta charset="utf-8"><meta name="app-version" content="v42"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>한국어 공부 · 문장 만들기</title>
+<!doctype html><html lang="th" translate="no" class="notranslate"><meta charset="utf-8"><meta name="app-version" content="v43"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>한국어 공부 · 문장 만들기</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#fff9ef;color:#442c28;font:16px system-ui,"Noto Sans Thai",sans-serif;overscroll-behavior:none}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;touch-action:manipulation}button{border:0;background:white;font-weight:750;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 7px;line-height:1.22;min-width:0;transition:transform .09s}button:active{transform:scale(.97)}button:disabled{cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #8b74e4}svg{height:1.3em;width:1.3em;flex:none}h1,h2,p{margin:0}main{max-width:540px;margin:auto;padding:max(10px,env(safe-area-inset-top)) clamp(12px,5vw,22px) max(12px,env(safe-area-inset-bottom));--a:#b74429;--b:#805f54;--action-height:clamp(42px,6.3svh,53px);--act:var(--action-height)}.row,header,.title,.brand,.pair,.bar{display:flex;align-items:center;gap:8px}header,.title,.bar{justify-content:space-between}.brand{font-weight:850;font-size:clamp(13px,4vw,18px)}.logo{background:var(--a);color:white;border-radius:12px 12px 12px 3px;padding:4px 9px;font-size:22px}select{background:white;border:1px solid #decec3;max-width:39vw;padding:8px;border-radius:24px;font-size:14px;font-weight:700}.hero{position:relative;background:#ffe6c0;border-radius:23px;padding:15px;margin:18px 0 12px;min-height:98px;display:flex;justify-content:center;flex-direction:column;overflow:hidden}.hero h1{font-size:clamp(18px,5.4vw,25px);max-width:71%;line-height:1.24}.hero p{font-weight:700;color:var(--a);font-size:14px;margin-top:8px;max-width:72%}.rabbit{position:absolute;right:4%;bottom:0;width:24%;height:auto}.hint{font-size:14px;color:var(--b);margin:12px 1px}.decks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 9px}.deck{background:#deebff;color:#285cbb;min-height:144px;flex-direction:column;font-size:clamp(16px,4.5vw,20px);border-radius:21px;box-shadow:inset 0 -3px #00000008;gap:9px}.deck:nth-child(n+4){background:#eee5ff;color:#7541b9}.deck i{display:grid;place-items:center;width:46px;height:46px;background:#ffffffad;border-radius:50%;font-size:23px}small{font-size:13px;font-weight:550;color:#67524a}.review{width:100%;background:#ffebd9;color:var(--a);min-height:46px;margin-top:16px}.minor{color:var(--b);margin:12px auto;font-size:13px;background:transparent;min-height:32px}
 #game{display:flex;flex-direction:column;height:min(var(--vh,100svh),940px);gap:clamp(4px,1vh,10px)}.nav{height:clamp(36px,6svh,48px);aspect-ratio:1;border-radius:13px;font-size:19px;box-shadow:0 2px 7px #66330109}.title{display:grid;grid-template-columns:auto 1fr auto}.mode{color:var(--a);font-size:clamp(14px,4vw,19px);font-weight:800;justify-content:center;line-height:1.15}.bar{font-size:18px;font-weight:800;margin-top:3px}.bar b{font-size:15px;color:var(--b)}.track{margin-top:5px;background:#ffe9d4;border-radius:20px;height:7px}.track div{height:100%;background:var(--a);border-radius:20px}
@@ -26,6 +26,13 @@
 #slots>.empty.carrotTarget{
  border-color:#e5871c;background:#ffefd2;box-shadow:inset 0 0 0 2px #ffab37;color:#a65613
 }
+/* A short border links an existing tile to the matching model-word hint. */
+#slots>.slot.clueMatch{animation:clueMatch 1.3s ease-out var(--match-delay,0ms) both}
+@keyframes clueMatch{
+ 0%,62%{border-color:#ed840c;box-shadow:inset 0 0 0 1.6px #ff9d1c}
+ 100%{border-color:#e4cdbd;box-shadow:inset 0 0 0 0 #ff9d1c00}
+}
+@media(prefers-reduced-motion:reduce){#slots>.slot.clueMatch{animation-timing-function:step-end}}
 .rack>.empty.hinted{position:relative}
 .rack>.empty.hinted::before{content:"";width:var(--clue-min,0px)}
 .rack .clueFrame{
@@ -1618,13 +1625,31 @@ function attemptCounter(){
  })
  return '<div id="tries" role="group" aria-label="'+attemptLabel()+'">'+items.join('')+'</div>'
 }
-// Remember which blanks the learner unlocked. Derive all their words from
-// one accepted arrangement, independently of what an earlier hint displayed.
-function clueWords(item,slots,end,hinted){
- if(!hinted.some((active,k)=>active&&slots[k]===-1))return []
- const parts=slots.map(i=>i<0?'':item.u[i][1]+end[i])
- const {words}=closestPlacement(item,slots,parts)
- return hinted.map((active,k)=>active&&slots[k]===-1?words[k]:'')
+// A hint belongs to the position in the model sentence for this question.
+// Covering a position never relocks it. Grading still uses all accepted forms.
+function clueWords(item,slots,hinted){
+ return hinted.map((active,k)=>active&&slots[k]===-1?item.u[k][0]:'')
+}
+// Preserve the brief highlight through rerenders without replaying it on
+// unrelated taps. A second identical tile in the bank can still fill the gap.
+const clueMatches=new WeakMap()
+function markPlacedClues(clues){
+ const rack=$('slots'),now=performance.now()
+ const prev=clueMatches.get(st),current=new Map()
+ clues.forEach((word,k)=>{
+  if(!word||st.slots.indexOf(k)<0)return
+  if(q.u.some((u,i)=>u[0]===word&&!st.slots.includes(i)))return
+  const position=st.slots.findIndex((i,p)=>i>=0&&q.u[i][0]===word&&q.u[p][0]!==word)
+  if(position<0)return
+  const key=k+'@'+position
+  const since=prev?.get(key)??now
+  current.set(key,since)
+  if(now-since>=1300)return
+  const tile=rack.children[position]
+  tile.style.setProperty('--match-delay',(since-now)+'ms')
+  tile.classList.add('clueMatch')
+ })
+ clueMatches.set(st,current)
 }
 function emptySlot(k,word){
  if(!word)return '<span class="tile empty">'+(k+1)+'</span>'
@@ -1651,9 +1676,9 @@ function giveClue(carrot,k){
  $('slots').children[k].classList.add('newClue')
 }
 function arrange(){endDrag();hideMeanings();closePop();let scroll=$('bank')?.scrollTop||0
- st.slots.forEach((i,k)=>{if(i>=0)st.hinted[k]=false})
- const clues=clueWords(q,st.slots,st.end,st.hinted)
+ const clues=clueWords(q,st.slots,st.hinted)
  $('play').innerHTML='<div class="rack" id="slots">'+st.slots.map((i,k)=>i<0?emptySlot(k,clues[k]):tile(i,true,k)).join('')+'</div>'+(q.c?'<div id="context">'+esc('Q : '+q.c)+'</div>':'<div class="space"></div>')+'<div class="rack bank" id="bank">'+st.bank.map((i,k)=>st.slots.includes(i)?'':tile(i,false,k)).join('')+'</div>'
+ markPlacedClues(clues)
  $('actions').innerHTML=attemptCounter()+'<div class="pair">'+hintButton()+btn('reset',L(7),'purple','reset')+btn('reveal',L(8),'green','check')+'</div><div class="result" id="msg" role="status"></div>'
  if(st.exhausted)root.querySelector('[data-a="reset"]').disabled=true
  wireHold();fit();$('bank').scrollTop=scroll;feedback(st.flag)}
@@ -1792,9 +1817,8 @@ function previewDrop(d,plan){
  preview.className='rack drag-preview'
  preview.setAttribute('aria-hidden','true')
  preview.inert=true
- // A preview may suggest a different order. The actual hints and carrots
- // change only after release, so cancelling a drag restores the original view.
- const clues=clueWords(q,plan.next,st.end,st.hinted)
+ // Preview the same model words through any positions left uncovered.
+ const clues=clueWords(q,plan.next,st.hinted)
  const origins=[]
  plan.next.forEach((word,k)=>{
   const original=word<0?-1:d.before.indexOf(word)
@@ -2807,6 +2831,8 @@ function reveal(playSound=true){
  if(phase!=='quiz'||st.shown)return
  clearTimeout(autoTimer);stopAudio();hideMeanings();endDrag();closePop()
  remember('answer')
+ st.hinted.fill(false)
+ clueMatches.delete(st)
  st.shown=true;answer()
  if(autoVoice&&playSound&&!document.hidden)embeddedSpeech(q)
 }
