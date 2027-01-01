@@ -1,4 +1,4 @@
-<!doctype html><html lang="th" translate="no" class="notranslate"><meta charset="utf-8"><meta name="app-version" content="v41"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>한국어 공부 · 문장 만들기</title>
+<!doctype html><html lang="th" translate="no" class="notranslate"><meta charset="utf-8"><meta name="app-version" content="v42"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>한국어 공부 · 문장 만들기</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#fff9ef;color:#442c28;font:16px system-ui,"Noto Sans Thai",sans-serif;overscroll-behavior:none}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;touch-action:manipulation}button{border:0;background:white;font-weight:750;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 7px;line-height:1.22;min-width:0;transition:transform .09s}button:active{transform:scale(.97)}button:disabled{cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #8b74e4}svg{height:1.3em;width:1.3em;flex:none}h1,h2,p{margin:0}main{max-width:540px;margin:auto;padding:max(10px,env(safe-area-inset-top)) clamp(12px,5vw,22px) max(12px,env(safe-area-inset-bottom));--a:#b74429;--b:#805f54;--action-height:clamp(42px,6.3svh,53px);--act:var(--action-height)}.row,header,.title,.brand,.pair,.bar{display:flex;align-items:center;gap:8px}header,.title,.bar{justify-content:space-between}.brand{font-weight:850;font-size:clamp(13px,4vw,18px)}.logo{background:var(--a);color:white;border-radius:12px 12px 12px 3px;padding:4px 9px;font-size:22px}select{background:white;border:1px solid #decec3;max-width:39vw;padding:8px;border-radius:24px;font-size:14px;font-weight:700}.hero{position:relative;background:#ffe6c0;border-radius:23px;padding:15px;margin:18px 0 12px;min-height:98px;display:flex;justify-content:center;flex-direction:column;overflow:hidden}.hero h1{font-size:clamp(18px,5.4vw,25px);max-width:71%;line-height:1.24}.hero p{font-weight:700;color:var(--a);font-size:14px;margin-top:8px;max-width:72%}.rabbit{position:absolute;right:4%;bottom:0;width:24%;height:auto}.hint{font-size:14px;color:var(--b);margin:12px 1px}.decks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 9px}.deck{background:#deebff;color:#285cbb;min-height:144px;flex-direction:column;font-size:clamp(16px,4.5vw,20px);border-radius:21px;box-shadow:inset 0 -3px #00000008;gap:9px}.deck:nth-child(n+4){background:#eee5ff;color:#7541b9}.deck i{display:grid;place-items:center;width:46px;height:46px;background:#ffffffad;border-radius:50%;font-size:23px}small{font-size:13px;font-weight:550;color:#67524a}.review{width:100%;background:#ffebd9;color:var(--a);min-height:46px;margin-top:16px}.minor{color:var(--b);margin:12px auto;font-size:13px;background:transparent;min-height:32px}
 #game{display:flex;flex-direction:column;height:min(var(--vh,100svh),940px);gap:clamp(4px,1vh,10px)}.nav{height:clamp(36px,6svh,48px);aspect-ratio:1;border-radius:13px;font-size:19px;box-shadow:0 2px 7px #66330109}.title{display:grid;grid-template-columns:auto 1fr auto}.mode{color:var(--a);font-size:clamp(14px,4vw,19px);font-weight:800;justify-content:center;line-height:1.15}.bar{font-size:18px;font-weight:800;margin-top:3px}.bar b{font-size:15px;color:var(--b)}.track{margin-top:5px;background:#ffe9d4;border-radius:20px;height:7px}.track div{height:100%;background:var(--a);border-radius:20px}
@@ -1426,7 +1426,7 @@ function beginRound(selected,level,chosen,limit,fromSelection=false,plan=null){
 function makeState(d){
  let bank=shuffle(d.u.map((v,i)=>i).filter(i=>!d.u[i][4]))
  if(bank.length>1&&bank.every((x,i)=>!i||x>bank[i-1]))bank.push(bank.shift())
- return {bank,optionOrders:d.u.map(choiceOrder),slots:d.u.map((v,i)=>v[4]?i:-1),end:d.u.map(v=>v[3].length?'':v[2]),tries:0,carrots:[true,true,true],clues:d.u.map(()=>''),exhausted:false,flag:'',shown:false,passed:false,heard:'',manual:false,rev:false}
+ return {bank,optionOrders:d.u.map(choiceOrder),slots:d.u.map((v,i)=>v[4]?i:-1),end:d.u.map(v=>v[3].length?'':v[2]),tries:0,carrots:[true,true,true],hinted:d.u.map(()=>false),exhausted:false,flag:'',shown:false,passed:false,heard:'',manual:false,rev:false}
 }
 function header(){return '<div><div class="title"><div class="row">'+btn('home',L(19),'nav','home')+btn('back',L(20),'nav','back')+'</div><div class="row mode">'+icon('pen')+'<span>'+L(1)+'</span>'+'</div>'+quizLanguageButton()+'</div><div class="bar">'+(selectedRound?selectedReview[lang]:stepName(step?q.k:0))+'<b>'+(pos+1)+' / '+deck.length+'</b></div><div class="track"><div style="width:'+(pos+1)/deck.length*100+'%"></div></div></div>'}
 function enter(){halt();q=deck[pos];st=states[pos]||(states[pos]=makeState(q));phase='quiz';root.id='game';st.manual=false
@@ -1610,7 +1610,7 @@ function attemptCounter(){
   </g>
   <path d="M407 275Q427 257 454 249" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round"/>
   <circle cx="381" cy="303" r="10" fill="#fff"/>`
- const enabled=!st.shown&&!st.passed&&!st.exhausted&&st.slots.some((i,k)=>i<0&&!st.clues[k])
+ const enabled=!st.shown&&!st.passed&&!st.exhausted&&st.slots.some((i,k)=>i<0&&!st.hinted[k])
  const items=st.carrots.map((on,i)=>{
   const available=on&&enabled
   const attrs=available?'aria-label="'+carrotLabels[lang]+'" title="'+carrotLabels[lang]+'" aria-controls="slots"':'disabled aria-hidden="true"'
@@ -1618,9 +1618,15 @@ function attemptCounter(){
  })
  return '<div id="tries" role="group" aria-label="'+attemptLabel()+'">'+items.join('')+'</div>'
 }
-// Clues belong to positions, never to the tiles used for scoring.
-function emptySlot(k){
- const word=st.clues[k]
+// Remember which blanks the learner unlocked. Derive all their words from
+// one accepted arrangement, independently of what an earlier hint displayed.
+function clueWords(item,slots,end,hinted){
+ if(!hinted.some((active,k)=>active&&slots[k]===-1))return []
+ const parts=slots.map(i=>i<0?'':item.u[i][1]+end[i])
+ const {words}=closestPlacement(item,slots,parts)
+ return hinted.map((active,k)=>active&&slots[k]===-1?words[k]:'')
+}
+function emptySlot(k,word){
  if(!word)return '<span class="tile empty">'+(k+1)+'</span>'
  const reserve=Math.min(66,Math.ceil(word.length/2)*12)
  return '<span class="tile empty hinted" style="--clue-min:'+reserve+'px"><span class="clueFrame"><span class="clueText">'+esc(word)+'</span></span></span>'
@@ -1637,19 +1643,17 @@ function fitClues(rack){
 }
 function giveClue(carrot,k){
  if(phase!=='quiz'||st.shown||st.passed||st.exhausted||!st.carrots[carrot]||
-    st.slots[k]!==-1||st.clues[k]||infoDialog.open)return
- const parts=st.slots.map(i=>i<0?'':q.u[i][1]+st.end[i])
- const word=closestPlacement(q,st.slots,parts,st.clues).words[k]
- if(!word)return
- st.clues[k]=word
+    st.slots[k]!==-1||st.hinted[k]||infoDialog.open)return
+ st.hinted[k]=true
  st.carrots[carrot]=false
  st.flag=''
  arrange()
  $('slots').children[k].classList.add('newClue')
 }
 function arrange(){endDrag();hideMeanings();closePop();let scroll=$('bank')?.scrollTop||0
- st.slots.forEach((i,k)=>{if(i>=0)st.clues[k]=''})
- $('play').innerHTML='<div class="rack" id="slots">'+st.slots.map((i,k)=>i<0?emptySlot(k):tile(i,true,k)).join('')+'</div>'+(q.c?'<div id="context">'+esc('Q : '+q.c)+'</div>':'<div class="space"></div>')+'<div class="rack bank" id="bank">'+st.bank.map((i,k)=>st.slots.includes(i)?'':tile(i,false,k)).join('')+'</div>'
+ st.slots.forEach((i,k)=>{if(i>=0)st.hinted[k]=false})
+ const clues=clueWords(q,st.slots,st.end,st.hinted)
+ $('play').innerHTML='<div class="rack" id="slots">'+st.slots.map((i,k)=>i<0?emptySlot(k,clues[k]):tile(i,true,k)).join('')+'</div>'+(q.c?'<div id="context">'+esc('Q : '+q.c)+'</div>':'<div class="space"></div>')+'<div class="rack bank" id="bank">'+st.bank.map((i,k)=>st.slots.includes(i)?'':tile(i,false,k)).join('')+'</div>'
  $('actions').innerHTML=attemptCounter()+'<div class="pair">'+hintButton()+btn('reset',L(7),'purple','reset')+btn('reveal',L(8),'green','check')+'</div><div class="result" id="msg" role="status"></div>'
  if(st.exhausted)root.querySelector('[data-a="reset"]').disabled=true
  wireHold();fit();$('bank').scrollTop=scroll;feedback(st.flag)}
@@ -1788,13 +1792,16 @@ function previewDrop(d,plan){
  preview.className='rack drag-preview'
  preview.setAttribute('aria-hidden','true')
  preview.inert=true
+ // A preview may suggest a different order. The actual hints and carrots
+ // change only after release, so cancelling a drag restores the original view.
+ const clues=clueWords(q,plan.next,st.end,st.hinted)
  const origins=[]
  plan.next.forEach((word,k)=>{
   const original=word<0?-1:d.before.indexOf(word)
   let copy
   if(word<0){
    const empty=document.createElement('template')
-   empty.innerHTML=emptySlot(k)
+   empty.innerHTML=emptySlot(k,clues[k])
    copy=empty.content.firstElementChild
   }else{
    copy=(original<0?d.source:d.nodes[original]).cloneNode(true)
@@ -1969,11 +1976,10 @@ function edit(a,i,target){
 // Pick one reachable answer with the largest number of already correct tiles.
 // Assign each tile only once. A repeated word, fixed name or reversed 하고 pair
 // must still allow the remaining gaps to be completed.
-function closestPlacement(item,slots,parts,clues=null){
+function closestPlacement(item,slots,parts){
  let best=null,words=null,score=-1,baseScore=-1
  const units=item.u,n=slots.length
  for(const {parts:expected} of answerForms(item)){
-  if(clues&&clues.some((w,k)=>w&&w!==expected[k]))continue
   const candidates=expected.map((word,p)=>{
    const options=[]
    units.forEach(([surface,base,end,opts,fixed,meta],i)=>{
@@ -2495,7 +2501,7 @@ function results(){
 const visits=[{kind:'home'}]
 let visit=0,restoring=false
 function copyWork(list){
- return list.map(x=>({...x,slots:x.slots.slice(),end:x.end.slice(),carrots:x.carrots.slice(),clues:x.clues.slice()}))
+ return list.map(x=>({...x,slots:x.slots.slice(),end:x.end.slice(),carrots:x.carrots.slice(),hinted:x.hinted.slice()}))
 }
 function captureVisit(){
  const popup=infoDialog.open
@@ -3026,8 +3032,8 @@ document.addEventListener('click',e=>{
  else if(a==='reveal')reveal()
  else if(a==='reset'&&(!st.passed||st.holdArrangement)&&!st.exhausted){
   endDrag()
-  const {bank,tries,rev,carrots,clues}=st
-  states[pos]=st={...makeState(q),bank,tries,rev,carrots,clues}
+  const {bank,tries,rev,carrots,hinted}=st
+  states[pos]=st={...makeState(q),bank,tries,rev,carrots,hinted}
   arrange()
   $('bank').scrollTop=0
  }
