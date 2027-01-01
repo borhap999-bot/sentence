@@ -1,15 +1,47 @@
-<!doctype html><html lang="th" translate="no" class="notranslate"><meta charset="utf-8"><meta name="app-version" content="v40"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>한국어 공부 · 문장 만들기</title>
+<!doctype html><html lang="th" translate="no" class="notranslate"><meta charset="utf-8"><meta name="app-version" content="v41"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>한국어 공부 · 문장 만들기</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#fff9ef;color:#442c28;font:16px system-ui,"Noto Sans Thai",sans-serif;overscroll-behavior:none}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;touch-action:manipulation}button{border:0;background:white;font-weight:750;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 7px;line-height:1.22;min-width:0;transition:transform .09s}button:active{transform:scale(.97)}button:disabled{cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #8b74e4}svg{height:1.3em;width:1.3em;flex:none}h1,h2,p{margin:0}main{max-width:540px;margin:auto;padding:max(10px,env(safe-area-inset-top)) clamp(12px,5vw,22px) max(12px,env(safe-area-inset-bottom));--a:#b74429;--b:#805f54;--action-height:clamp(42px,6.3svh,53px);--act:var(--action-height)}.row,header,.title,.brand,.pair,.bar{display:flex;align-items:center;gap:8px}header,.title,.bar{justify-content:space-between}.brand{font-weight:850;font-size:clamp(13px,4vw,18px)}.logo{background:var(--a);color:white;border-radius:12px 12px 12px 3px;padding:4px 9px;font-size:22px}select{background:white;border:1px solid #decec3;max-width:39vw;padding:8px;border-radius:24px;font-size:14px;font-weight:700}.hero{position:relative;background:#ffe6c0;border-radius:23px;padding:15px;margin:18px 0 12px;min-height:98px;display:flex;justify-content:center;flex-direction:column;overflow:hidden}.hero h1{font-size:clamp(18px,5.4vw,25px);max-width:71%;line-height:1.24}.hero p{font-weight:700;color:var(--a);font-size:14px;margin-top:8px;max-width:72%}.rabbit{position:absolute;right:4%;bottom:0;width:24%;height:auto}.hint{font-size:14px;color:var(--b);margin:12px 1px}.decks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 9px}.deck{background:#deebff;color:#285cbb;min-height:144px;flex-direction:column;font-size:clamp(16px,4.5vw,20px);border-radius:21px;box-shadow:inset 0 -3px #00000008;gap:9px}.deck:nth-child(n+4){background:#eee5ff;color:#7541b9}.deck i{display:grid;place-items:center;width:46px;height:46px;background:#ffffffad;border-radius:50%;font-size:23px}small{font-size:13px;font-weight:550;color:#67524a}.review{width:100%;background:#ffebd9;color:var(--a);min-height:46px;margin-top:16px}.minor{color:var(--b);margin:12px auto;font-size:13px;background:transparent;min-height:32px}
 #game{display:flex;flex-direction:column;height:min(var(--vh,100svh),940px);gap:clamp(4px,1vh,10px)}.nav{height:clamp(36px,6svh,48px);aspect-ratio:1;border-radius:13px;font-size:19px;box-shadow:0 2px 7px #66330109}.title{display:grid;grid-template-columns:auto 1fr auto}.mode{color:var(--a);font-size:clamp(14px,4vw,19px);font-weight:800;justify-content:center;line-height:1.15}.bar{font-size:18px;font-weight:800;margin-top:3px}.bar b{font-size:15px;color:var(--b)}.track{margin-top:5px;background:#ffe9d4;border-radius:20px;height:7px}.track div{height:100%;background:var(--a);border-radius:20px}
 #visual{width:100%;object-fit:cover;border-radius:19px;flex:1 1 auto;height:0;max-height:min(32svh,305px);min-height:0;display:block}#prompt{text-align:center;font-size:clamp(17px,5vw,22px);font-weight:750;line-height:1.34;overflow-wrap:anywhere;text-wrap:balance}#context{color:#88492e;font-weight:800;text-align:center;font-size:clamp(19px,5.4vw,24px);line-height:1.32;padding:3px 0}#slots+#context{margin-top:clamp(2px,1svh,10px)}.compact #context{padding:0;font-size:18px}#context:empty{display:none}
 #play{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}.rack{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;align-items:center;align-content:flex-start}.tile{font-size:clamp(16px,4.6vw,21px);font-weight:780;border-radius:13px;height:clamp(42px,6.3svh,54px);min-width:58px;padding:3px 8px;white-space:nowrap;gap:3px;flex:0 0 auto;max-width:100%;display:flex;align-items:center;justify-content:center}.tile.wide{font-size:clamp(14px,4.15vw,18px)}.slot{background:#fffdfa;border:1px solid #e4cdbd}.empty{background:#fffaf5;border:1.6px dashed #c79878;color:#a48a7a;font-size:15px}.fixed{background:#fff0dc}.end{display:inline-grid;place-items:center;min-width:27px;height:30px;color:#1f5bc1;background:#eff5ff;border-radius:8px;padding:0 3px}.ask{color:#b74429;background:white;border:1.6px solid #9562d2}.bank .tile{box-shadow:inset 0 -2px #0000000a}.bank{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c49172 #fff4e2}.space{height:clamp(16px,4svh,38px)}
 #tries{display:flex;align-items:center;justify-content:center;gap:1px;height:30px;pointer-events:none}
-#tries .carrot{display:block;flex:none;width:clamp(24px,7.2vw,28px);height:28px;--root:#ffa11a;--leaves:#99cb02;--stripes:#dd6300}
+.carrot{display:block;flex:none;width:clamp(24px,7.2vw,28px);height:28px;--root:#ffa11a;--leaves:#99cb02;--stripes:#dd6300}
 #tries .carrot.spent{--root:#dec2aa;--leaves:#9db766;--stripes:#b18b72}
-#tries .root{fill:var(--root)}
-#tries .leaves{fill:var(--leaves)}
-#tries .stripes{stroke:var(--stripes)}
+.carrot .root{fill:var(--root)}
+.carrot .leaves{fill:var(--leaves)}
+.carrot .stripes{stroke:var(--stripes)}
+/* The visible carrots stay in the same footer. Only unused ones accept a drag. */
+#actions #tries .carrotHandle{
+ pointer-events:auto;flex:none;width:clamp(24px,7.2vw,28px);height:36px;
+ border:0;background:none;margin:0;padding:0;touch-action:none;cursor:grab;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transform:none
+}
+#actions #tries .carrotHandle:disabled{pointer-events:none;cursor:default}
+.carrot,.carrot *{pointer-events:none}
+#tries .carrotHandle.lifting .carrot{opacity:.3}
+.carrot.floatingCarrot{
+ position:fixed;z-index:9999;pointer-events:none;width:38px;height:38px;
+ filter:drop-shadow(0 3px 3px #68341040);transform:translate(-50%,-85%)
+}
+#slots>.empty.carrotTarget{
+ border-color:#e5871c;background:#ffefd2;box-shadow:inset 0 0 0 2px #ffab37;color:#a65613
+}
+.rack>.empty.hinted{position:relative}
+.rack>.empty.hinted::before{content:"";width:var(--clue-min,0px)}
+.rack .clueFrame{
+ position:absolute;inset:1px 3px;display:flex;align-items:center;justify-content:center;
+ pointer-events:none;text-align:center;line-height:1.12
+}
+.rack .clueText{
+ font-size:clamp(16px,4.6vw,21px);font-weight:750;color:#442c28;opacity:.46;
+ white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;min-width:0
+}
+.compact .rack .clueText{font-size:15px}
+@media(max-height:680px){.rack .clueText{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){
+ .newClue .clueText{animation:clueAppear .2s ease-out}
+ @keyframes clueAppear{from{opacity:0}to{opacity:.46}}
+}
 #actions [data-a="reset"]:disabled{opacity:.6}
 #actions{display:grid;gap:6px;margin-top:auto}#actions button,.pair button,.big{height:var(--act);color:white;font-size:clamp(13px,3.95vw,17px);flex:1;border-radius:15px}.pair{gap:8px;align-items:stretch}.purple{background:#8042bd}.green{background:#008258}.red{background:#da1534}.blue{background:#096add}.peach{background:#ffe8d5;color:var(--a)!important}.sound{background:#efe4ff;color:#8042bd!important;flex:0 0 16%!important}.result{height:var(--act);border-radius:15px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:800;line-height:1.12;text-align:center}.yes{background:#d7f8e7;color:#086d31}.no{background:#ffe1e3;color:#b81832}.note{font-size:13px;background:#fff0df;color:#8e441e}.answer,.heard{display:flex;justify-content:center;text-align:center;align-items:center;min-height:var(--act);border-radius:13px;line-height:1.3;padding:10px 8px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.answer{background:#cef4e5;font-size:clamp(18px,5.4vw,25px)}.heard{background:#fff4e8;border:1px solid #f1d6bc;position:relative;max-height:17svh;padding:6px 38px 6px 8px;font-size:clamp(16px,4.7vw,20px)}#rec{overflow:auto;max-height:14svh;flex:1}#rec span{color:#e11a23}#key{position:absolute;right:3px;color:var(--a);width:34px;height:34px;border-radius:9px;border:1px solid #e6cfba}.wave{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--a)}.wave i{width:4px;height:4px;border-radius:4px;background:#dca187;animation:b .7s ease infinite alternate}@keyframes b{to{transform:scaleY(4)}}input{width:100%;border:0;padding:6px;background:white;font-size:16px}
 #pop{position:fixed;z-index:5;display:flex;gap:5px;padding:6px;border-radius:15px;background:white;box-shadow:0 4px 17px #41270936;border:1px solid #cfbcc9;max-width:95vw;flex-wrap:wrap;justify-content:center}#pop button{background:#eaddff;color:#502578;min-width:52px;min-height:41px;border-radius:11px;font-size:18px}#pop[hidden],[hidden]{display:none!important}.selected{outline:2px solid #9054dd}.list{margin:16px 0}.entry{padding:12px;background:white;border-radius:14px;margin:6px 0;display:flex;gap:9px;align-items:center}.entry b{flex:1;font-size:15px}.entry button{color:#7840b0;background:#f1eaff;width:40px;height:40px}
@@ -826,17 +858,14 @@ function relabelCurrentQuiz(){
   syncSaved();syncAutoVoice();speechButton()
   feedback(st.say??st.flag)
  }else{
-  if(q.u.some(v=>v[5]))arrange()
-  label('reset',7,'reset');label('reveal',8,'check')
-  if($('tries'))$('tries').setAttribute('aria-label',attemptLabel(st.tries))
-  if($('wordHint'))$('wordHint').setAttribute('aria-label',holdLabels[lang])
-  feedback(st.flag)
+  arrange()
+  return
  }
  fit()
 }
 // The bunny rests on the top edge of the answer button, outside the flex flow.
 function hintButton(){
- if(!st.slots.includes(-1)||st.shown||st.passed||st.tries>=3)return ''
+ if(!st.slots.includes(-1)||st.shown||st.passed||st.exhausted)return ''
  return `<button id="wordHint" type="button" aria-label="${holdLabels[lang]}" aria-controls="bank" aria-pressed="false">
  <svg viewBox="0 0 120 88" aria-hidden="true" focusable="false">
  <g stroke="#482820" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round">
@@ -879,7 +908,7 @@ function fitMeanings(bank){
 }
 function showMeanings(button,pointerId,key){
  const bank=$('bank')
- if(heldHint||!bank||drag||infoDialog.open||phase!=='quiz'||st.shown||st.passed||st.tries>=3)return
+ if(heldHint||!bank||drag||infoDialog.open||phase!=='quiz'||st.shown||st.passed||st.exhausted)return
  closePop()
  heldHint={button,bank,pointerId,key}
  button.setAttribute('aria-pressed','true')
@@ -983,7 +1012,7 @@ function languageSettings(){
   if(spinning)stopMic()
   stopAudio()
   clearTimeout(autoTimer)
-  if(!st.shown&&(st.passed||st.tries>=3))st.holdArrangement=true
+  if(!st.shown&&(st.passed||st.exhausted))st.holdArrangement=true
  }
  remember('dialog')
  infoDialog.dataset.panel='language'
@@ -1397,11 +1426,11 @@ function beginRound(selected,level,chosen,limit,fromSelection=false,plan=null){
 function makeState(d){
  let bank=shuffle(d.u.map((v,i)=>i).filter(i=>!d.u[i][4]))
  if(bank.length>1&&bank.every((x,i)=>!i||x>bank[i-1]))bank.push(bank.shift())
- return {bank,optionOrders:d.u.map(choiceOrder),slots:d.u.map((v,i)=>v[4]?i:-1),end:d.u.map(v=>v[3].length?'':v[2]),tries:0,flag:'',shown:false,passed:false,heard:'',manual:false,rev:false}
+ return {bank,optionOrders:d.u.map(choiceOrder),slots:d.u.map((v,i)=>v[4]?i:-1),end:d.u.map(v=>v[3].length?'':v[2]),tries:0,carrots:[true,true,true],clues:d.u.map(()=>''),exhausted:false,flag:'',shown:false,passed:false,heard:'',manual:false,rev:false}
 }
 function header(){return '<div><div class="title"><div class="row">'+btn('home',L(19),'nav','home')+btn('back',L(20),'nav','back')+'</div><div class="row mode">'+icon('pen')+'<span>'+L(1)+'</span>'+'</div>'+quizLanguageButton()+'</div><div class="bar">'+(selectedRound?selectedReview[lang]:stepName(step?q.k:0))+'<b>'+(pos+1)+' / '+deck.length+'</b></div><div class="track"><div style="width:'+(pos+1)/deck.length*100+'%"></div></div></div>'}
 function enter(){halt();q=deck[pos];st=states[pos]||(states[pos]=makeState(q));phase='quiz';root.id='game';st.manual=false
- if(!st.shown&&(st.passed||st.tries>=3))st.holdArrangement=true
+ if(!st.shown&&(st.passed||st.exhausted))st.holdArrangement=true
 root.innerHTML=header()+'<div id="quizBody"><img alt="" id="visual" class="'+(q.i===0?'common':'matched')+'" src="'+images[q.i]+'"><div id="prompt" lang="'+locales[promptLang]+'">'+esc(q.q[promptLang])+'</div><section id="play" lang="ko"></section></div><div id="actions"></div>'
 st.shown?answer():arrange();window.scrollTo(0,0)}
 // Try each possible break in reading order. Prefer evenly sized rows, and
@@ -1548,6 +1577,7 @@ function fit(){if(phase!=='quiz')return
  st.bankH=Math.max(st.bankH,b.offsetHeight)
  b.style.minHeight=st.bankH+'px'
  if(b.scrollHeight>b.clientHeight+1)b.classList.add('scrollable')
+ fitClues($('slots'))
  fitBunny()
  watchRacks()
  }
@@ -1566,11 +1596,12 @@ function tile(i,placed,idx){
  return '<button class="tile '+(placed?'slot ':'')+(lock?'fixed ':'')+(base.replace(/ /g,'').length>4?'wide':'')+'" '+(placed?'':'style="background:'+colors[idx%6]+'"')+' data-a="'+(placed?'edit':'add')+i+'" '+(lock&&!opts.length?'disabled':'')+'>'+(placed?base:'<span>'+base+'</span>')+(opts.length?'<span class="end '+(v?'':'ask')+(opts.includes('이에요')?' copula':'')+'">'+(v||'?')+'</span>':'')+'</button>'
 }
 // Both attempt states share exactly the same silhouette. Only the palette changes.
-function attemptLabel(used){
- const n=3-used
+const carrotLabels=['ลากแครอตไปวางในช่องว่างเพื่อดูคำใบ้','당근을 빈칸으로 끌어 단어 힌트 보기','Drag a carrot to an empty space for a word hint','ニンジンを空欄にドラッグして単語のヒントを表示','把胡萝卜拖到空格查看单词提示','把胡蘿蔔拖到空格查看單字提示','Kéo cà rốt vào ô trống để xem gợi ý từ']
+function attemptLabel(){
+ const n=st.carrots.filter(Boolean).length
  return ['เหลืออีก '+n+' ครั้ง','남은 기회 '+n+'회','Attempts remaining: '+n,'あと'+n+'回','剩余'+n+'次机会','剩餘'+n+'次機會','Còn '+n+' lượt'][lang]
 }
-function attemptCounter(used){
+function attemptCounter(){
  const carrot=`<ellipse cx="443" cy="640" rx="174" ry="30" fill="#e9d5bd"/>
   <g stroke="#482000" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
    <path class="leaves" d="M487 224C472 158 474 96 516 74C559 53 597 93 588 151C619 79 674 73 699 109C728 150 693 188 664 208C724 169 777 218 752 265C733 302 678 312 611 301Z"/>
@@ -1579,13 +1610,48 @@ function attemptCounter(used){
   </g>
   <path d="M407 275Q427 257 454 249" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round"/>
   <circle cx="381" cy="303" r="10" fill="#fff"/>`
- const items=[0,1,2].map(i=>'<svg class="carrot'+(i<used?' spent':'')+'" viewBox="164 30 660 660" aria-hidden="true" focusable="false">'+carrot+'</svg>')
- return '<div id="tries" role="img" aria-label="'+attemptLabel(used)+'">'+items.join('')+'</div>'
+ const enabled=!st.shown&&!st.passed&&!st.exhausted&&st.slots.some((i,k)=>i<0&&!st.clues[k])
+ const items=st.carrots.map((on,i)=>{
+  const available=on&&enabled
+  const attrs=available?'aria-label="'+carrotLabels[lang]+'" title="'+carrotLabels[lang]+'" aria-controls="slots"':'disabled aria-hidden="true"'
+  return '<button type="button" class="carrotHandle" data-carrot="'+i+'" '+attrs+'><svg class="carrot'+(on?'':' spent')+'" viewBox="164 30 660 660" aria-hidden="true" focusable="false">'+carrot+'</svg></button>'
+ })
+ return '<div id="tries" role="group" aria-label="'+attemptLabel()+'">'+items.join('')+'</div>'
+}
+// Clues belong to positions, never to the tiles used for scoring.
+function emptySlot(k){
+ const word=st.clues[k]
+ if(!word)return '<span class="tile empty">'+(k+1)+'</span>'
+ const reserve=Math.min(66,Math.ceil(word.length/2)*12)
+ return '<span class="tile empty hinted" style="--clue-min:'+reserve+'px"><span class="clueFrame"><span class="clueText">'+esc(word)+'</span></span></span>'
+}
+function fitClues(rack){
+ for(const text of rack.querySelectorAll('.clueText')){
+  const box=text.parentElement
+  text.style.fontSize=''
+  let size=parseFloat(getComputedStyle(text).fontSize)
+  while(size>10&&(text.scrollHeight>box.clientHeight||text.scrollWidth>box.clientWidth)){
+   text.style.fontSize=(--size)+'px'
+  }
+ }
+}
+function giveClue(carrot,k){
+ if(phase!=='quiz'||st.shown||st.passed||st.exhausted||!st.carrots[carrot]||
+    st.slots[k]!==-1||st.clues[k]||infoDialog.open)return
+ const parts=st.slots.map(i=>i<0?'':q.u[i][1]+st.end[i])
+ const word=closestPlacement(q,st.slots,parts,st.clues).words[k]
+ if(!word)return
+ st.clues[k]=word
+ st.carrots[carrot]=false
+ st.flag=''
+ arrange()
+ $('slots').children[k].classList.add('newClue')
 }
 function arrange(){endDrag();hideMeanings();closePop();let scroll=$('bank')?.scrollTop||0
- $('play').innerHTML='<div class="rack" id="slots">'+st.slots.map((i,k)=>i<0?'<span class="tile empty">'+(k+1)+'</span>':tile(i,true,k)).join('')+'</div>'+(q.c?'<div id="context">'+esc('Q : '+q.c)+'</div>':'<div class="space"></div>')+'<div class="rack bank" id="bank">'+st.bank.map((i,k)=>st.slots.includes(i)?'':tile(i,false,k)).join('')+'</div>'
- $('actions').innerHTML=attemptCounter(st.tries)+'<div class="pair">'+hintButton()+btn('reset',L(7),'purple','reset')+btn('reveal',L(8),'green','check')+'</div><div class="result" id="msg" role="status"></div>'
- if(st.tries>=3)root.querySelector('[data-a="reset"]').disabled=true
+ st.slots.forEach((i,k)=>{if(i>=0)st.clues[k]=''})
+ $('play').innerHTML='<div class="rack" id="slots">'+st.slots.map((i,k)=>i<0?emptySlot(k):tile(i,true,k)).join('')+'</div>'+(q.c?'<div id="context">'+esc('Q : '+q.c)+'</div>':'<div class="space"></div>')+'<div class="rack bank" id="bank">'+st.bank.map((i,k)=>st.slots.includes(i)?'':tile(i,false,k)).join('')+'</div>'
+ $('actions').innerHTML=attemptCounter()+'<div class="pair">'+hintButton()+btn('reset',L(7),'purple','reset')+btn('reveal',L(8),'green','check')+'</div><div class="result" id="msg" role="status"></div>'
+ if(st.exhausted)root.querySelector('[data-a="reset"]').disabled=true
  wireHold();fit();$('bank').scrollTop=scroll;feedback(st.flag)}
 function gradeMark(value){
  const kind=value===true?'correct':value===false?'wrong':'skipped'
@@ -1727,7 +1793,9 @@ function previewDrop(d,plan){
   const original=word<0?-1:d.before.indexOf(word)
   let copy
   if(word<0){
-   copy=document.createElement('span');copy.className='tile empty';copy.textContent=k+1
+   const empty=document.createElement('template')
+   empty.innerHTML=emptySlot(k)
+   copy=empty.content.firstElementChild
   }else{
    copy=(original<0?d.source:d.nodes[original]).cloneNode(true)
    copy.removeAttribute('data-a');copy.removeAttribute('style')
@@ -1739,7 +1807,7 @@ function previewDrop(d,plan){
   preview.append(copy)
  })
  d.plan=plan;d.preview=preview
- d.rack.append(preview);fitRack(preview);d.rack.classList.add('is-previewing')
+ d.rack.append(preview);fitRack(preview);fitClues(preview);d.rack.classList.add('is-previewing')
  for(const [node,old] of origins){
   if(!node.animate)continue
   const box=node.getBoundingClientRect()
@@ -1747,26 +1815,57 @@ function previewDrop(d,plan){
   node.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:140,easing:'ease-out'})
  }
 }
+// A carrot can land only inside the visible part of an unused, empty cell.
+// Unlike a word it never inserts, swaps, moves other tiles or opens a choice.
+function carrotCellAt(d,e){
+ const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('#slots > .empty:not(.hinted)')
+ return cell&&d.nodes.includes(cell)?cell:null
+}
+function focusCarrotCell(d,cell){
+ if(d.cell===cell)return
+ d.cell?.classList.remove('carrotTarget')
+ d.cell=cell
+ cell?.classList.add('carrotTarget')
+}
+function moveCarrot(d,e){
+ if(!d.ghost){
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return
+  closePop();ignoreTap=true
+  d.ghost=d.source.querySelector('svg').cloneNode(true)
+  d.ghost.classList.add('floatingCarrot')
+  document.body.append(d.ghost)
+  d.source.classList.add('lifting')
+ }
+ d.ghost.style.left=Math.max(19,Math.min(innerWidth-19,e.clientX))+'px'
+ d.ghost.style.top=e.clientY+'px'
+ focusCarrotCell(d,carrotCellAt(d,e))
+}
 function endDrag(){
  const d=drag
  if(!d)return
  drag=null
+ focusCarrotCell(d,null)
  clearPreview(d)
  d.ghost?.remove()
  d.source.classList.remove('lifting')
  d.source.onlostpointercapture=null
- if(d.source.hasPointerCapture?.(d.id))d.source.releasePointerCapture(d.id)
+ if(d.keys)d.source.removeEventListener('blur',endDrag)
+ else if(d.source.hasPointerCapture?.(d.id))d.source.releasePointerCapture(d.id)
 }
 document.addEventListener('pointerdown',e=>{
  if(drag||heldHint||!e.isPrimary||e.button!==0)return
  ignoreTap=false
- if(phase!=='quiz'||st.shown||st.passed||st.tries>=3||infoDialog.open)return
- const source=e.target.closest('#slots .slot:not(.fixed),#bank .tile')
+ if(phase!=='quiz'||st.shown||st.passed||st.exhausted||infoDialog.open)return
+ const source=e.target.closest('#slots .slot:not(.fixed),#bank .tile,#tries .carrotHandle:enabled')
  if(!source)return
  const rack=$('slots'),nodes=Array.from(rack.children),from=nodes.indexOf(source)
- const word=from<0?Number(source.dataset.a.slice(3)):st.slots[from]
- if(!q.u[word]||q.u[word][4])return
- const d=drag={source,rack,nodes,word,from,id:e.pointerId,x:e.clientX,y:e.clientY,
+ const carrot=source.hasAttribute('data-carrot')?Number(source.dataset.carrot):-1
+ const word=carrot>=0?-1:from<0?Number(source.dataset.a.slice(3)):st.slots[from]
+ if(carrot>=0){
+  if(!st.carrots[carrot])return
+  e.preventDefault()
+ }else if(!q.u[word]||q.u[word][4])return
+ const d=drag={source,rack,nodes,word,from,carrot,id:e.pointerId,x:e.clientX,y:e.clientY,
   state:st,before:st.slots.slice(),fixed:q.u.map(v=>!!v[4])}
  try{source.setPointerCapture(e.pointerId)}catch{}
  source.onlostpointercapture=()=>{if(drag===d)endDrag()}
@@ -1774,6 +1873,7 @@ document.addEventListener('pointerdown',e=>{
 document.addEventListener('pointermove',e=>{
  const d=drag
  if(!d||e.pointerId!==d.id)return
+ if(d.carrot>=0)return moveCarrot(d,e)
  if(!d.ghost){
   if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return
   closePop();ignoreTap=true
@@ -1804,9 +1904,18 @@ document.addEventListener('pointermove',e=>{
 document.addEventListener('pointerup',e=>{
  const d=drag
  if(!d||e.pointerId!==d.id)return
+ if(d.carrot>=0){
+  const k=d.nodes.indexOf(carrotCellAt(d,e))
+  endDrag()
+  if(k>=0&&d.state===st){
+   ignoreTap=true
+   giveClue(d.carrot,k)
+  }
+  return
+ }
  const plan=d.ghost&&targetAt(d,e)
  endDrag()
- if(!plan||d.state!==st||st.shown||st.passed||st.tries>=3)return
+ if(!plan||d.state!==st||st.shown||st.passed||st.exhausted)return
  st.slots=plan.next
  st.flag='';arrange()
  if(d.from<0&&q.u[d.word][3].length&&!st.end[d.word])return choose(d.word)
@@ -1817,10 +1926,39 @@ document.addEventListener('click',e=>{
  if(ignoreTap&&e.detail){e.preventDefault();e.stopImmediatePropagation();ignoreTap=false}
 },true)
 document.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)endDrag()})
+document.addEventListener('contextmenu',e=>{if(drag?.carrot>=0||e.target.closest('#tries'))e.preventDefault()})
+// Keyboard activation targets one blank at a time. A simple tap spends nothing.
+document.addEventListener('keydown',e=>{
+ const source=e.target.closest?.('#tries .carrotHandle:enabled')
+ if(!source||heldHint||infoDialog.open||drag&&!drag.keys)return
+ const select=e.key==='Enter'||e.key===' ',prev=e.key==='ArrowLeft'||e.key==='ArrowUp'
+ if(!select&&!prev&&e.key!=='ArrowRight'&&e.key!=='ArrowDown')return
+ e.preventDefault()
+ if(e.repeat&&select)return
+ if(!drag){
+  closePop()
+  const rack=$('slots'),nodes=Array.from(rack.children)
+  drag={source,rack,nodes,carrot:Number(source.dataset.carrot),keys:true,state:st}
+  source.addEventListener('blur',endDrag,{once:true})
+ }
+ const d=drag,targets=d.nodes.filter(n=>n.matches('.empty:not(.hinted)'))
+ if(!targets.length)return endDrag()
+ if(select&&d.cell){
+  const k=d.nodes.indexOf(d.cell)
+  endDrag()
+  giveClue(d.carrot,k)
+  $('slots').children[k].tabIndex=-1
+  $('slots').children[k].focus({preventScroll:true})
+  return
+ }
+ const index=d.cell?targets.indexOf(d.cell)+(prev?-1:1):prev?targets.length-1:0
+ focusCarrotCell(d,targets[(index+targets.length)%targets.length])
+ d.cell.scrollIntoView({block:'nearest'})
+})
 for(const event of ['blur','resize','pagehide','scroll'])window.addEventListener(event,endDrag)
 document.addEventListener('visibilitychange',endDrag)
 function edit(a,i,target){
- if(st.shown||st.passed||st.tries>=3)return
+ if(st.shown||st.passed||st.exhausted)return
  if(a==='edit')return choose(i)
  if(a==='add'){if(st.slots.includes(i))return;const slot=target??st.slots.indexOf(-1);if(st.slots[slot]!==-1||q.u[i][4])return;st.slots[slot]=i}
  else st.end[i]=q.u[i][3][+a.split('-')[1]]
@@ -1831,10 +1969,11 @@ function edit(a,i,target){
 // Pick one reachable answer with the largest number of already correct tiles.
 // Assign each tile only once. A repeated word, fixed name or reversed 하고 pair
 // must still allow the remaining gaps to be completed.
-function closestPlacement(item,slots,parts){
- let best=null,score=-1,baseScore=-1
+function closestPlacement(item,slots,parts,clues=null){
+ let best=null,words=null,score=-1,baseScore=-1
  const units=item.u,n=slots.length
  for(const {parts:expected} of answerForms(item)){
+  if(clues&&clues.some((w,k)=>w&&w!==expected[k]))continue
   const candidates=expected.map((word,p)=>{
    const options=[]
    units.forEach(([surface,base,end,opts,fixed,meta],i)=>{
@@ -1849,7 +1988,7 @@ function closestPlacement(item,slots,parts){
    if(matches+n-p<score)return
    if(p===n){
     if(matches>score||(matches===score&&roots>baseScore)){
-     score=matches;baseScore=roots;best=fit.slice()
+     score=matches;baseScore=roots;best=fit.slice();words=expected
     }
     return
    }
@@ -1865,10 +2004,10 @@ function closestPlacement(item,slots,parts){
   visit(0,0,0)
  }
  // The original order is always reachable.
- return best||parts.map((w,p)=>w===units[p][0])
+ return {keep:best||parts.map((w,p)=>w===units[p][0]),words:words||units.map(v=>v[0])}
 }
 function checkOrder(){
- if(st.shown||st.passed||st.tries>=3||st.slots.includes(-1)||q.u.some((v,k)=>v[3].length&&!st.end[k]))return
+ if(st.shown||st.passed||st.exhausted||st.slots.includes(-1)||q.u.some((v,k)=>v[3].length&&!st.end[k]))return
  const parts=st.slots.map(j=>q.u[j][1]+st.end[j])
  const ok=answerForms(q).some(form=>form.parts.every((word,j)=>word===parts[j]))
  st.flag=ok;st.passed=ok
@@ -1879,8 +2018,13 @@ function checkOrder(){
   else autoTimer=setTimeout(reveal,850)
   return
  }
+ // Spending the last carrot on a hint leaves this attempt playable.
+ // Only an incorrect completed sentence can end the arrangement.
+ const nextCarrot=st.carrots.indexOf(true)
+ if(nextCarrot>=0)st.carrots[nextCarrot]=false
+ st.exhausted=!st.carrots.includes(true)
  st.tries++;markMistake()
- const keep=closestPlacement(q,st.slots,parts)
+ const {keep}=closestPlacement(q,st.slots,parts)
  const returned=[]
  st.slots.forEach((i,p)=>{
   if(keep[p])return
@@ -1896,7 +2040,7 @@ function checkOrder(){
   const el=root.querySelector('[data-a="'+(q.u[i][4]?'edit':'add')+i+'"]')
   el?.classList.add('retry-tile')
  })
- if(st.tries===3)autoTimer=setTimeout(reveal,850)
+ if(st.exhausted)autoTimer=setTimeout(reveal,850)
 }
 
 // Each digit is the length of one movable phrase. Keep noun groups intact.
@@ -2351,7 +2495,7 @@ function results(){
 const visits=[{kind:'home'}]
 let visit=0,restoring=false
 function copyWork(list){
- return list.map(x=>({...x,slots:x.slots.slice(),end:x.end.slice()}))
+ return list.map(x=>({...x,slots:x.slots.slice(),end:x.end.slice(),carrots:x.carrots.slice(),clues:x.clues.slice()}))
 }
 function captureVisit(){
  const popup=infoDialog.open
@@ -2880,10 +3024,10 @@ document.addEventListener('click',e=>{
  else if(a==='later')toggleHere()
  else if(a==='next')nextQuestion()
  else if(a==='reveal')reveal()
- else if(a==='reset'&&(!st.passed||st.holdArrangement)&&st.tries<3){
+ else if(a==='reset'&&(!st.passed||st.holdArrangement)&&!st.exhausted){
   endDrag()
-  const {bank,tries,rev}=st
-  states[pos]=st={...makeState(q),bank,tries,rev}
+  const {bank,tries,rev,carrots,clues}=st
+  states[pos]=st={...makeState(q),bank,tries,rev,carrots,clues}
   arrange()
   $('bank').scrollTop=0
  }
