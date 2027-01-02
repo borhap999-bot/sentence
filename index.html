@@ -1,4 +1,4 @@
-<!doctype html><html lang="th" translate="no" class="notranslate"><meta charset="utf-8"><meta name="app-version" content="v49"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>한국어 공부 · 문장 만들기</title>
+<!doctype html><html lang="th" translate="no" class="notranslate"><meta charset="utf-8"><meta name="app-version" content="v50"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff9ef"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>한국어 공부 · 문장 만들기</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#fff9ef;color:#442c28;font:16px system-ui,"Noto Sans Thai",sans-serif;overscroll-behavior:none}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;touch-action:manipulation}button{border:0;background:white;font-weight:750;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 7px;line-height:1.22;min-width:0;transition:transform .09s}button:active{transform:scale(.97)}button:disabled{cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #8b74e4}svg{height:1.3em;width:1.3em;flex:none}h1,h2,p{margin:0}main{max-width:540px;margin:auto;padding:max(10px,env(safe-area-inset-top)) clamp(12px,5vw,22px) max(12px,env(safe-area-inset-bottom));--a:#b74429;--b:#805f54;--action-height:clamp(42px,6.3svh,53px);--act:var(--action-height)}.row,header,.title,.brand,.pair,.bar{display:flex;align-items:center;gap:8px}header,.title,.bar{justify-content:space-between}.brand{font-weight:850;font-size:clamp(13px,4vw,18px)}.logo{background:var(--a);color:white;border-radius:12px 12px 12px 3px;padding:4px 9px;font-size:22px}select{background:white;border:1px solid #decec3;max-width:39vw;padding:8px;border-radius:24px;font-size:14px;font-weight:700}.hero{position:relative;background:#ffe6c0;border-radius:23px;padding:15px;margin:18px 0 12px;min-height:98px;display:flex;justify-content:center;flex-direction:column;overflow:hidden}.hero h1{font-size:clamp(18px,5.4vw,25px);max-width:71%;line-height:1.24}.hero p{font-weight:700;color:var(--a);font-size:14px;margin-top:8px;max-width:72%}.rabbit{position:absolute;right:4%;bottom:0;width:24%;height:auto}.hint{font-size:14px;color:var(--b);margin:12px 1px}.decks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 9px}.deck{background:#deebff;color:#285cbb;min-height:144px;flex-direction:column;font-size:clamp(16px,4.5vw,20px);border-radius:21px;box-shadow:inset 0 -3px #00000008;gap:9px}.deck:nth-child(n+4){background:#eee5ff;color:#7541b9}.deck i{display:grid;place-items:center;width:46px;height:46px;background:#ffffffad;border-radius:50%;font-size:23px}small{font-size:13px;font-weight:550;color:#67524a}.minor{color:var(--b);margin:12px auto;font-size:13px;background:transparent;min-height:32px}
 #game{display:flex;flex-direction:column;height:min(var(--vh,100svh),940px);gap:clamp(4px,1vh,10px)}.nav{height:clamp(36px,6svh,48px);aspect-ratio:1;border-radius:13px;font-size:19px;box-shadow:0 2px 7px #66330109}.title{display:grid;grid-template-columns:auto 1fr auto}.mode{color:var(--a);font-size:clamp(14px,4vw,19px);font-weight:800;justify-content:center;line-height:1.15}.bar{font-size:18px;font-weight:800;margin-top:3px}.bar b{font-size:15px;color:var(--b)}.track{margin-top:5px;background:#ffe9d4;border-radius:20px;height:7px}.track div{height:100%;background:var(--a);border-radius:20px}
@@ -49,7 +49,6 @@
  .newClue .clueText{animation:clueAppear .2s ease-out}
  @keyframes clueAppear{from{opacity:0}to{opacity:.46}}
 }
-#actions [data-a="reset"]:disabled{opacity:.6}
 #actions{display:grid;gap:6px;margin-top:auto}#actions button,.pair button,.big{height:var(--act);color:white;font-size:clamp(13px,3.95vw,17px);flex:1;border-radius:15px}.pair{gap:8px;align-items:stretch}.purple{background:#8042bd}.green{background:#008258}.red{background:#da1534}.blue{background:#096add}.peach{background:#ffe8d5;color:var(--a)!important}.sound{background:#efe4ff;color:#8042bd!important;flex:0 0 16%!important}.result{height:var(--act);border-radius:15px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:800;line-height:1.12;text-align:center}.yes{background:#d7f8e7;color:#086d31}.no{background:#ffe1e3;color:#b81832}.note{font-size:13px;background:#fff0df;color:#8e441e}.answer,.heard{display:flex;justify-content:center;text-align:center;align-items:center;min-height:var(--act);border-radius:13px;line-height:1.3;padding:10px 8px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.answer{background:#cef4e5;font-size:clamp(18px,5.4vw,25px)}.heard{background:#fff4e8;border:1px solid #f1d6bc;position:relative;max-height:17svh;padding:6px 38px 6px 8px;font-size:clamp(16px,4.7vw,20px)}#rec{overflow:auto;max-height:14svh;flex:1}#rec span{color:#e11a23}#key{position:absolute;right:3px;color:var(--a);width:34px;height:34px;border-radius:9px;border:1px solid #e6cfba}.wave{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--a)}.wave i{width:4px;height:4px;border-radius:4px;background:#dca187;animation:b .7s ease infinite alternate}@keyframes b{to{transform:scaleY(4)}}input{width:100%;border:0;padding:6px;background:white;font-size:16px}
 #pop{position:fixed;z-index:5;display:flex;gap:5px;padding:6px;border-radius:15px;background:white;box-shadow:0 4px 17px #41270936;border:1px solid #cfbcc9;max-width:95vw;flex-wrap:wrap;justify-content:center}#pop button{background:#eaddff;color:#502578;min-width:52px;min-height:41px;border-radius:11px;font-size:18px}#pop[hidden],[hidden]{display:none!important}.selected{outline:2px solid #9054dd}.list{margin:16px 0}.entry{padding:12px;background:white;border-radius:14px;margin:6px 0;display:flex;gap:9px;align-items:center}.entry b{flex:1;font-size:15px}.entry button{color:#7840b0;background:#f1eaff;width:40px;height:40px}
 #game.compact{gap:4px;--act:42px}.compact .tile{height:39px;font-size:15px;padding:2px 6px}.compact .space{height:4px}.compact #prompt{font-size:16px}.compact .answer{font-size:17px;padding:6px}.compact #play{gap:4px}.compact .nav{height:35px}
@@ -1482,7 +1481,9 @@ function choiceOrder(u){
 // Indices belong only to the result being viewed. Bookmarks use persistent IDs.
 let resultSelection=new Set()
 function resultGrade(state){
- return state.passed?true:state.tries?false:null
+ // A solved arrangement takes priority over any earlier mistakes.
+ if(state.passed)return true
+ return state.tries?false:null
 }
 // Replay the actual questions, including their chosen distractors, even with no bookmarks.
 function replayRound(){
@@ -1530,8 +1531,27 @@ function makeState(d,layout){
  return {bank,optionOrders,slots:d.u.map((v,i)=>v[4]?i:-1),end:d.u.map(v=>v[3].length?'':v[2]),tries:0,carrots:[true,true,true],hinted:d.u.map(()=>false),exhausted:false,flag:'',shown:false,passed:false,heard:'',manual:false,rev:false}
 }
 function header(){return '<div><div class="title"><div class="row">'+btn('home',L(19),'nav','home')+btn('back',L(20),'nav','back')+'</div><div class="row mode">'+icon('pen')+'<span>'+L(1)+'</span>'+'</div>'+quizLanguageButton()+'</div><div class="bar">'+(selectedRound?selectedReview[lang]:stepName(step?q.k:0))+'<b>'+(pos+1)+' / '+deck.length+'</b></div><div class="track"><div style="width:'+(pos+1)/deck.length*100+'%"></div></div></div>'}
+// Returning to an exhausted arrangement reopens the same question. Keep
+// its correct tiles, clues and mistake count until the learner solves it.
+function reopenFailedAttempt(){
+ if(st.shown||!st.exhausted)return
+ st.exhausted=false
+ st.carrots.fill(true)
+}
+function resetArrangement(){
+ if(phase!=='quiz'||st.shown||(st.passed&&!st.holdArrangement))return
+ // Reset can also be tapped during the short delay before automatic reveal.
+ clearTimeout(autoTimer)
+ endDrag()
+ reopenFailedAttempt()
+ const {bank,tries,rev,carrots,hinted}=st
+ states[pos]=st={...makeState(q),bank,tries,rev,carrots,hinted}
+ arrange()
+ $('bank').scrollTop=0
+}
 function enter(){halt();q=deck[pos];st=states[pos]||(states[pos]=makeState(q));phase='quiz';root.id='game';st.manual=false
- if(!st.shown&&(st.passed||st.exhausted))st.holdArrangement=true
+ reopenFailedAttempt()
+ if(!st.shown&&st.passed)st.holdArrangement=true
 root.innerHTML=header()+'<div id="quizBody"><img alt="" id="visual" class="'+(q.i===0?'common':'matched')+'" src="'+images[q.i]+'"><div id="prompt" lang="'+locales[promptLang]+'">'+esc(q.q[promptLang])+'</div><section id="play" lang="ko"></section></div><div id="actions"></div>'
 st.shown?answer():arrange();window.scrollTo(0,0)}
 // Preserve source and drag order. Only wrap early if the labels cannot fit.
@@ -1775,7 +1795,6 @@ function arrange(){endDrag();hideMeanings();closePop();let scroll=$('bank')?.scr
  $('play').innerHTML='<div class="rack" id="slots">'+st.slots.map((i,k)=>i<0?emptySlot(k,clues[k]):tile(i,true,k)).join('')+'</div>'+(q.c?'<div id="context">'+esc('Q : '+q.c)+'</div>':'<div class="space"></div>')+'<div class="rack bank" id="bank">'+st.bank.map((i,k)=>st.slots.includes(i)?'':tile(i,false,k)).join('')+'</div>'
  markPlacedClues(clues)
  $('actions').innerHTML=attemptCounter()+'<div class="pair">'+hintButton()+btn('reset',L(7),'purple','reset')+btn('reveal',L(8),'green','check')+'</div><div class="result" id="msg" role="status"></div>'
- if(st.exhausted)root.querySelector('[data-a="reset"]').disabled=true
  wireHold();fit();$('bank').scrollTop=scroll;feedback(st.flag)}
 function gradeMark(value){
  const kind=value===true?'correct':value===false?'wrong':'skipped'
@@ -2652,7 +2671,7 @@ function toggleBookmark(i,b){
  if(!persist)feedback(L(35))
 }
 function results(savedSelection){
- const count=states.filter(x=>x.passed).length,total=deck.length
+ const count=states.filter(x=>resultGrade(x)===true).length,total=deck.length
  const stage=count===total?4:count*4<=total?1:count*2<=total?2:3
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches
  const src=scoreArt[(stage-1)*2+(still?0:1)]
@@ -2734,7 +2753,9 @@ function restoreVisit(view,reviewDialog=false){
   // Keep the latest paused work on a menu. A different round (e.g. Review)
   // must never overwrite the round waiting on the previous results screen.
   if(view.phase==='quiz'||view.phase==='result'||(view.deck.length&&view.deck!==deck)){
-   const keepLater=view.phase==='quiz'&&deck===view.deck&&pos>view.pos
+   // The answer and its arrangement share one position. Backing through
+   // both screens must keep later questions from this round intact.
+   const keepLater=view.phase==='quiz'&&deck===view.deck&&pos>=view.pos
    const later=keepLater?states.slice(view.pos+1):[]
    step=view.step;deck=view.deck;activeGroups=view.activeGroups;activeLimit=view.activeLimit;selectedRound=view.selectedRound;activeReviewPlan=view.activeReviewPlan;pos=view.pos
    states=view.states.map(copyAnswerState)
@@ -3000,7 +3021,7 @@ function reveal(playSound=true){
  st.hinted.fill(false)
  clueMatches.delete(st)
  // Grade after retries, before showing the answer. Keep existing saves untouched.
- if(st.tries&&!st.passed)markMistake()
+ if(resultGrade(st)===false)markMistake()
  st.shown=true;answer()
  if(autoVoice&&playSound&&!document.hidden)embeddedSpeech(q)
 }
@@ -3250,13 +3271,7 @@ document.addEventListener('click',e=>{
  else if(a==='later')toggleHere()
  else if(a==='next')nextQuestion()
  else if(a==='reveal')reveal()
- else if(a==='reset'&&(!st.passed||st.holdArrangement)&&!st.exhausted){
-  endDrag()
-  const {bank,tries,rev,carrots,hinted}=st
-  states[pos]=st={...makeState(q),bank,tries,rev,carrots,hinted}
-  arrange()
-  $('bank').scrollTop=0
- }
+ else if(a==='reset')resetArrangement()
  else {let m=a.match(/^(edit|add|opt)(\d+)/);if(m)edit(m[1]==='opt'?a:m[1],+m[2])}
 })
 document.addEventListener('visibilitychange',()=>{if(document.hidden)silencePage()})
